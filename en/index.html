@@ -378,6 +378,7 @@
             <a href="https://consultoria.felipepena.co/en/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
             <a href="https://github.com/castellanosfelipe/felipe-pena-landing" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
           </div>
+          <button class="ficha-btn" onClick="{{ openFichaConsultoria }}">Full project case file</button>
         </div>
       </div>
     </div>
@@ -756,6 +757,42 @@
           </div>
         </div>
       </sc-if>
+
+      <sc-if value="{{ fichaConsultoria }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ stopProp }}" style="width:min(680px,100%);max-height:100%;background:#fdfdfc;border:1px solid #e5e2dc;border-radius:20px;box-shadow:0 40px 90px -24px rgba(23,20,28,0.5);display:flex;flex-direction:column;overflow:hidden;animation:panelIn 0.32s cubic-bezier(0.2,0.9,0.3,1) both;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+              <span style="font-family:'Newsreader',serif;font-size:24px;">Consultoría B2B</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Astro · TS</span>
+            </div>
+            <button onClick="{{ closeFicha }}" aria-label="Close case file" style="display:flex;align-items:center;justify-content:center;border:1px solid #e0dce8;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;color:#4a4654;flex:none;" style-hover="background:#17141c;color:#fff;border-color:#17141c;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+          </div>
+          <div class="ficha-body">
+            <div class="ficha-h">El problema</div>
+            <p>Muchas PYMEs B2B crecen más rápido que sus sistemas: la operación se sostiene con hojas de cálculo, trabajo manual y procesos que nadie documentó. Cuando buscan ayuda, encuentran agencias opacas que no explican qué entregan, en qué plazo ni a qué precio.</p>
+            <div class="ficha-h">La solución</div>
+            <p>Una landing bilingüe de una sola conversión: que el cliente correcto escriba. Presenta el servicio en tres etapas claras —diagnóstico, sistema en producción y evolución— con precios en la moneda del visitante y un formulario que entrega el lead por correo, sin intermediarios ni promesas vagas.</p>
+            <div class="ficha-h">Funcionalidades</div>
+            <ul>
+              <li><strong>Bilingüe ES/EN</strong> con hreflang y la misma sección preservada al cambiar de idioma.</li>
+              <li><strong>Precios en moneda local</strong>: selector COP/MXN/PEN/USD con conversión a la tasa del día y caché local.</li>
+              <li><strong>Contacto sin fricción</strong>: formulario con campo de teléfono e indicativo por país, validación y envío por función serverless (Resend).</li>
+              <li><strong>SEO para humanos y para IA</strong>: JSON-LD (ProfessionalService, Person, FAQPage), sitemap con lastmod, robots con crawlers IA y llms.txt.</li>
+              <li><strong>Rendimiento con guardas de CI</strong>: Lighthouse ≥95, LCP&lt;1,5 s, CLS&lt;0,1 y accesibilidad verificada con axe en cada build.</li>
+            </ul>
+            <div class="ficha-h">Stack</div>
+            <div class="tags"><span>Astro</span><span>TypeScript</span><span>CSS scoped</span><span>Vercel serverless</span><span>Resend</span><span>Cloudflare DNS</span></div>
+            <div class="ficha-h">Cómo probarlo</div>
+            <p>Está en vivo en consultoria.felipepena.co, con versión en inglés en /en/. Todo el código —sitio, función de contacto y gates de CI— es público en el repositorio.</p>
+          </div>
+          <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
+              <a href="https://consultoria.felipepena.co/en/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
+              <a href="https://github.com/castellanosfelipe/felipe-pena-landing" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
+          </div>
+        </div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -1081,6 +1118,7 @@ class Component extends DCLogic {
       fichaAlto: this.state.ficha === "alto",
       fichaStab: this.state.ficha === "stab",
       fichaPortfolio: this.state.ficha === "portfolio",
+      fichaConsultoria: this.state.ficha === "consultoria",
       openFichaAgile: () => this.setState({ ficha: "agile" }),
       openFichaFlow: () => this.setState({ ficha: "flow" }),
       openFichaBody: () => this.setState({ ficha: "body" }),
@@ -1089,6 +1127,7 @@ class Component extends DCLogic {
       openFichaAlto: () => this.setState({ ficha: "alto" }),
       openFichaStab: () => this.setState({ ficha: "stab" }),
       openFichaPortfolio: () => this.setState({ ficha: "portfolio" }),
+      openFichaConsultoria: () => this.setState({ ficha: "consultoria" }),
       closeFicha: () => this.setState({ ficha: null }),
       stopProp: (e) => e.stopPropagation(),
       askMe: () => this.ask("me", "¿Quién eres? Cuéntame más sobre ti."),
