@@ -128,6 +128,44 @@
     [">Ficha completa del proyecto</button>", ">Full project case file</button>"],
     ["aria-label=\"Cerrar ficha\"", "aria-label=\"Close case file\""]
   ],
+  "proyectos_nuevos": [
+    ["Unidades SMB disponibles en Windows: detección de fallos, reconexión automática y credenciales protegidas, sin internet.","Keep Windows SMB drives available: failure detection, automatic reconnection and protected credentials, without internet."],
+    ["Planifica tu rutina de fuerza, registra cada serie y sigue tu progreso en una PWA con entrenamiento guiado y sincronización.","Plan strength workouts, log every set and track your progress in a PWA with guided training and synchronization."],
+    ["Recepción de archivos para Windows: agenda por conexión, transferencias SFTP/FTP/SMB/WebDAV e integridad verificable desde un panel local.","Windows file intake: per-connection scheduling, SFTP/FTP/SMB/WebDAV transfers and verifiable integrity from a local dashboard."]
+  ],
+  "fichas_proyectos_nuevos": [
+    ["<div class=\"ficha-h\" data-project-section=\"problem\">El problema</div>","<div class=\"ficha-h\" data-project-section=\"problem\">The problem</div>"],
+    ["<div class=\"ficha-h\" data-project-section=\"solution\">La solución</div>","<div class=\"ficha-h\" data-project-section=\"solution\">The solution</div>"],
+    ["<div class=\"ficha-h\" data-project-section=\"features\">Funcionalidades</div>","<div class=\"ficha-h\" data-project-section=\"features\">Features</div>"],
+    ["<div class=\"ficha-h\" data-project-section=\"status\">Estado</div>","<div class=\"ficha-h\" data-project-section=\"status\">Status</div>"],
+    ["<div class=\"ficha-h\" data-project-section=\"try\">Cómo probarlo</div>","<div class=\"ficha-h\" data-project-section=\"try\">How to try it</div>"],
+    ["Un reinicio o una caída del NAS puede dejar unidades SMB desconectadas e interrumpir procesos documentales. Reconectarlas manualmente genera trabajo repetitivo y poco diagnóstico.","A restart or NAS outage can disconnect SMB drives and interrupt document workflows. Manual reconnection creates repetitive work and offers little diagnostic evidence."],
+    ["Un agente local vigila las unidades y reconstruye los mapeos en la sesión correcta de Windows, tanto para el usuario como para servicios. Funciona sin internet.","A local agent monitors drives and restores mappings in the correct Windows session, for both users and services. It works without internet."],
+    ["<strong>Recuperación automática</strong> al arrancar, volver la red o detectar un mapeo incorrecto.","<strong>Automatic recovery</strong> on startup, network reconnection or detection of an incorrect mapping."],
+    ["<strong>Credenciales protegidas</strong> con DPAPI y ACL; reintentos pausados ante errores de autenticación.","<strong>Protected credentials</strong> with DPAPI and ACLs; retries pause on authentication failures."],
+    ["<strong>Operación observable</strong>: estado, incidentes, logs y diagnóstico con <code>drivemap doctor</code>.","<strong>Observable operations</strong>: status, incidents, logs and diagnostics with <code>drivemap doctor</code>."],
+    ["<strong>Instalador gráfico offline</strong> con mapeos persistentes visibles en el Explorador y soporte para ABBYY.","<strong>Offline graphical installer</strong> with persistent mappings visible in Explorer and support for ABBYY."],
+    ["Versión 1.1.3 publicada con instalador y ZIP para Windows. Sigue pendiente validar el objetivo de recuperación de 120 segundos en equipos reales.","Version 1.1.3 is published with a Windows installer and ZIP. Validation of the 120-second recovery target on real machines remains pending."],
+    ["Descarga la release, configura tus unidades y consulta su estado desde el CLI. Requiere Windows y acceso autorizado al servidor SMB.","Download the release, configure your drives and check their status from the CLI. Requires Windows and authorized access to the SMB server."],
+    ["La rutina, las cargas y las mediciones suelen quedar repartidas entre notas y aplicaciones. Sin historial compartido, cuesta mantener la constancia y decidir cómo progresar.","Workouts, training loads and measurements often end up scattered across notes and apps. Without a shared history, consistency and progression are harder to manage."],
+    ["Una PWA reúne planificación semanal, entrenamiento guiado y evolución corporal. Conserva el contexto de cada sesión para ajustar las cargas y reconocer avances.","A PWA combines weekly planning, guided workouts and body measurements. It preserves each session’s context to help adjust training loads and recognize progress."],
+    ["<strong>Plan personalizado</strong> de 2 a 6 días según objetivo, experiencia, equipo y disponibilidad.","<strong>Personalized plan</strong> of 2 to 6 days based on goals, experience, equipment and availability."],
+    ["<strong>Entrenamiento guiado</strong> con series, cargas previas, descansos, esfuerzo RPE/RIR y progresión.","<strong>Guided workouts</strong> with sets, previous loads, rest periods, RPE/RIR effort and progression."],
+    ["<strong>195 ejercicios base</strong> con guías visuales y ejercicios propios; historial de actividad y mediciones.","<strong>195 base exercises</strong> with visual guides and custom exercises; activity and measurement history."],
+    ["<strong>Uso sin conexión</strong> para pantallas y guías ya consultadas, con cambios pendientes que se sincronizan al volver la red.","<strong>Offline access</strong> to previously visited screens and guides, with pending changes synchronized when the network returns."],
+    ["<strong>Acceso con contraseña y passkeys</strong>, más avisos Web Push según compatibilidad y permisos.","<strong>Password and passkey access</strong>, plus Web Push notifications subject to browser support and permissions."],
+    ["Sitio en vivo con despliegue en Vercel y opción de instalación propia con Docker. Las estimaciones corporales y nutricionales son orientativas.","Live site with Vercel deployment and a Docker option for self-hosting. Body-composition and nutritional estimates are informational."],
+    ["Crea una cuenta, completa el asistente y registra tu primera sesión. Puedes instalar la PWA desde un navegador compatible.","Create an account, complete onboarding and log your first session. You can install the PWA from a compatible browser."],
+    ["Las descargas manuales y los scripts dispersos dificultan saber qué llegó, qué falló y qué falta cuando existen múltiples servidores y horarios.","Manual downloads and scattered scripts make it difficult to know what arrived, what failed and what is missing across multiple servers and schedules."],
+    ["Un servicio Windows centraliza conexiones, agenda, transferencias y auditoría en un panel local. Conserva la estructura remota y verifica los archivos sin modificar su contenido.","A Windows service brings connections, scheduling, transfers and auditing into one local dashboard. It preserves remote folder structure and verifies files without modifying their contents."],
+    ["<strong>Múltiples protocolos</strong>: FTP/FTPS, SFTP, WebDAV(S) y SMB, con validación previa de conexión y rutas.","<strong>Multiple protocols</strong>: FTP/FTPS, SFTP, WebDAV(S) and SMB, with connection and path validation before saving."],
+    ["<strong>Agenda por conexión</strong> con zonas horarias, ejecución manual, simulación y cancelación controlada.","<strong>Per-connection scheduling</strong> with time zones, manual runs, dry runs and controlled cancellation."],
+    ["<strong>Transferencia recuperable</strong>: cola persistente, reintentos, staging y publicación atómica con verificación de tamaño o SHA-256.","<strong>Recoverable transfers</strong>: persistent queues, retries, staging and atomic publication with size or SHA-256 verification."],
+    ["<strong>Trazabilidad por archivo</strong> con progreso, historial, exportaciones CSV y logs JSONL.","<strong>Per-file traceability</strong> with progress, history, CSV exports and JSONL logs."],
+    ["<strong>Notebooks Python</strong> ejecutables y programables desde el dashboard, con resultados persistentes.","<strong>Python notebooks</strong> that run and follow schedules from the dashboard, with persistent results."],
+    ["Versión 0.3.0 publicada con instalador y ZIP offline. La aceptación en una VM limpia tras reinicio y la certificación SMB siguen como hitos pendientes.","Version 0.3.0 is published with an offline installer and ZIP. Post-restart acceptance in a clean VM and SMB certification remain pending milestones."],
+    ["Instala en Windows 10/11 x64 y abre el dashboard local. Configura y valida un origen antes de programar su recepción.","Install on Windows 10/11 x64 and open the local dashboard. Configure and validate a source before scheduling file intake."]
+  ],
   "ensayos": [
     ["letter-spacing:0.2em;text-transform:uppercase;color:#9b95a6;margin:0;font-weight:400;\">Ensayos</h2>", "letter-spacing:0.2em;text-transform:uppercase;color:#9b95a6;margin:0;font-weight:400;\">Essays</h2>"],
     [">Sígueme en LinkedIn ↗</a>", ">Follow me on LinkedIn ↗</a>"],
@@ -154,6 +192,20 @@
     ["placeholder=\"Escribe tu pregunta…\"", "placeholder=\"Type your question…\""],
     ["aria-label=\"Enviar\"", "aria-label=\"Send\""],
     ["aria-label=\"Cerrar chat\"", "aria-label=\"Close chat\""]
+  ],
+  "consultoria": [
+    [
+      ">Consultoría B2B</h3>",
+      ">B2B consulting</h3>"
+    ],
+    [
+      "Landing bilingüe que diseñé y construí de punta a punta para vender software interno y automatización de operaciones. Astro estático, Lighthouse 95+, formulario por función serverless.",
+      "A bilingual landing I designed and built end to end to sell internal software and operations automation. Static Astro, Lighthouse 95+, serverless form submission."
+    ],
+    [
+      "href=\"https://consultoria.felipepena.co\"",
+      "href=\"https://consultoria.felipepena.co/en/\""
+    ]
   ],
   "global_replace_all": [
     ["Código ↗", "Code ↗"],
