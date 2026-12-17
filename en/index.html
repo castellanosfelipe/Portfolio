@@ -62,6 +62,7 @@
 <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/projects/catalog.css">
 <script src="/vendor/react.production.min.js"></script>
 <script src="/vendor/react-dom.production.min.js"></script>
 <script src="../support.js"></script>
@@ -99,7 +100,6 @@
     .nav-sheet a{font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:300;color:#17141c;text-decoration:none;padding:13px 4px;border-bottom:1px solid #e9e6e0;display:flex;justify-content:space-between;align-items:center;}
     .nav-sheet a .num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;letter-spacing:0.14em;}
     .nav-sheet a.sheet-cta{margin-top:18px;border:none;background:#17141c;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px;justify-content:center;}
-    .proyectos-grid{display:grid;grid-template-columns:var(--cols-3,1fr);gap:16px;margin-top:42px;}
     /* ===== Responsive (estrategia C: vars con fallback = desktop actual) ===== */
     @media (max-width:767px){
       :root{
@@ -118,17 +118,18 @@
         --nav-mobile-d:flex;
         --nav-sheet-d:flex;
         --anim-hero:none;
+        --chat-size:48px;
+        --chat-edge:14px;
+      }
+    }
+    @media (max-width:380px){
+      :root{
+        --nav-gap:10px;
+        --nav-pad:14px;
       }
     }
     @media (min-width:768px) and (max-width:1023px){
       :root{ --cols-metodo:1fr 1fr; --cols-3:1fr 1fr; }
-      .proyectos-grid > :last-child:nth-child(odd){grid-column:1/-1;}
-    }
-    @media (min-width:1024px){
-      .proyectos-grid{grid-template-columns:repeat(6,1fr);}
-      .proyectos-grid > div{grid-column:span 2;}
-      /* Si sobra una tarjeta, distribuye las últimas cuatro en dos filas de dos. */
-      .proyectos-grid:has(> :last-child:nth-child(3n+1)) > :nth-last-child(-n+4){grid-column:span 3;}
     }
   </style>
 </helmet>
@@ -140,7 +141,7 @@
 
   <!-- NAV -->
   <nav data-screen-label="Nav" style="position:sticky;top:0;z-index:50;background:rgba(246,245,243,0.88);backdrop-filter:blur(12px);border-bottom:1px solid #e5e2dc;">
-    <div style="max-width:1140px;margin:0 auto;padding:15px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+    <div style="max-width:1140px;margin:0 auto;padding:15px var(--nav-pad,32px);display:flex;justify-content:space-between;align-items:center;gap:var(--nav-gap,24px);">
       <a href="#inicio" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#17141c;">
         <span style="width:34px;height:34px;border:1.5px solid #5b4bd6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:14px;">FP</span>
         <span style="font-family:'Newsreader',Georgia,serif;font-size:21px;">Felipe Peña</span>
@@ -297,133 +298,82 @@
   </section>
 
   <!-- PROYECTOS -->
-  <section id="proyectos" data-screen-label="Proyectos" style="position:relative;z-index:2;background:#fdfdfc;border-top:1px solid #eceae5;border-bottom:1px solid #eceae5;">
-    <div style="max-width:1140px;margin:0 auto;padding:80px 32px 88px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;">
+  <section id="proyectos" data-screen-label="Proyectos" aria-labelledby="catalog-title">
+    <div class="catalog-body">
+      <div class="catalog-head">
         <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#9b95a6;margin-bottom:14px;">Personal projects</div>
-          <h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:38px;line-height:1.15;margin:0;">Where I test ideas <span style="font-style:italic;color:#5b4bd6;">end to end.</span></h2>
+          <div class="overline">Personal projects <i></i> {{ projectCount }}</div>
+          <h2 id="catalog-title">Where I test ideas <em>end to end.</em></h2>
         </div>
-        <a href="https://github.com/castellanosfelipe" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#5b4bd6;text-decoration:none;" style-hover="color:#17141c;">github.com/castellanosfelipe ↗</a>
+        <a class="github" href="https://github.com/castellanosfelipe" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <div class="proyectos-grid">
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">AgileFlow</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">TypeScript</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Full agile management: sprints, Kanban, Gantt, PERT and an executive board, with Jira migration.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://agileflow.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/AgileFlow" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaAgile }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">FlowBoard</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">JavaScript</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Visual analytics for Jira: Gantt, PERT, daily tracking and an at-a-glance executive board.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://flowboard.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/flowboard-jira-analytics" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaFlow }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">BodyCalc</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Vue · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Chained body-composition calculators: BMI, body fat, calories and macros. No sign-up.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://bodycalc.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Body_Calc" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaBody }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Pomodoro Llanero</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Escritorio</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">A local-first, telemetry-free pomodoro that rewards every break with wildlife from the Colombian Llanos.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_aarch64.dmg" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">macOS ↓</a>
-            <a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_x64-setup.exe" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://pomodoro.felipepena.co" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Web ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaPomo }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Scripts para Excel</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Excel document automation: less manual work, fewer errors.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://github.com/castellanosfelipe/Scritps-Manipulation-Excel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaExcel }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Alto Nivel</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">CSS · JS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Concept site for high-mountain expeditions: difficulty, altitude and price at a glance.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://altonivel.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
-            <a href="https://github.com/castellanosfelipe/Concept-Site-AltoNivel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaAlto }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">StabilityMonitor</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Offline monitor for Windows: FTP/SFTP/WebDAV and database availability, with alerts, history and reports.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/StabilityMonitor/releases/download/v2.0.0/StabilityMonitor-v2.0.0-win64.zip" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/StabilityMonitor" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaStab }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Portfolio</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">HTML · JS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">This very site: a one-page funnel with a built-in chat, project case files and essays. No build step.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
-            <a href="https://github.com/castellanosfelipe/Portfolio" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaPortfolio }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">B2B consulting</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Astro · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">A bilingual landing I designed and built end to end to sell internal software and operations automation. Static Astro, Lighthouse 95+, serverless form submission.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://consultoria.felipepena.co/en/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
-            <a href="https://github.com/castellanosfelipe/felipe-pena-landing" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaConsultoria }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">DrivePulse</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python · Windows</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Keep Windows SMB drives available: failure detection, automatic reconnection and protected credentials, without internet.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/DrivePulse/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/DrivePulse" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaDrive }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">FORJA</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">React · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Plan strength workouts, log every set and track your progress in a PWA with guided training and synchronization.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://forja.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
-            <a href="https://github.com/castellanosfelipe/Forja" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaForja }}">Full project case file</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Recolecta</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python · FastAPI</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Windows file intake: per-connection scheduling, SFTP/FTP/SMB/WebDAV transfers and verifiable integrity from a local dashboard.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/Recolecta/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/Recolecta" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaRecolecta }}">Full project case file</button>
-        </div>
-        <div id="ritma" style="scroll-margin-top:96px;background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Ritma</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">React · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Track your habits with daily or weekly goals. Log minutes or repetitions and compare your progress from week to week.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaRitma }}">Full project case file</button>
-        </div>
+      <div class="split" style="--project-count:{{ projectCount }};">
+        <sc-for list="{{ projects }}" as="p">
+          <button class="pick" id="{{ p.id }}" type="button" aria-pressed="{{ p.active }}" aria-controls="project-details" onClick="{{ p.select }}">
+            <span class="art mini {{ p.art }}" data-tile="{{ p.tile }}" aria-hidden="true"></span>
+            <span class="pick-text">
+              <span class="pick-title">{{ p.name }}</span>
+              <span class="pick-note">{{ p.short }}</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+          <sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}">
+            <article class="product" id="project-details" aria-labelledby="project-title">
+              <div class="picture" data-shot="{{ showShot }}">
+                <span class="art {{ p.art }}" data-tile="{{ p.tile }}" role="img" aria-label="{{ p.alt }}"></span>
+                <button class="photo-button" type="button" onClick="{{ toggleShot }}" aria-expanded="{{ showShot }}" aria-controls="project-shot">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4M16 9a1.5 1.5 0 1 0 0 .01"/></svg>
+                  <span>View screenshot</span><span>View artwork</span>
+                </button>
+                <div id="project-shot" class="shot-surface">
+                  <sc-if value="{{ showShot }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ p.screen }}" target="_blank" rel="noopener">
+                      <span>{{ p.shot }} ↗</span>
+                      <img src="{{ p.screen }}" loading="lazy" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.name }} · {{ p.shot }}">
+                    </a>
+                  </sc-if>
+                </div>
+              </div>
+              <div class="info">
+                <div class="overline">{{ p.type }}<i></i>{{ p.platform }}</div>
+                <h3 id="project-title">{{ p.name }}</h3>
+                <p class="intro-copy">{{ p.lead }}</p>
+                <div class="tools">
+                  <h4>What you can do</h4>
+                  <ul>
+                    <sc-for list="{{ p.actions }}" as="action">
+                      <li>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+                        <span><strong>{{ action.verb }}</strong> {{ action.text }}</span>
+                      </li>
+                    </sc-for>
+                  </ul>
+                </div>
+                <p class="usage">{{ p.example }}</p>
+                <div class="actions">
+                  <a class="primary" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.cta }} ↗</a>
+                  <button class="more" type="button" onClick="{{ toggleDetails }}" aria-expanded="{{ showDetails }}" aria-controls="project-tech">Technical details</button>
+                  <sc-if value="{{ p.showCode }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ p.code }}" target="_blank" rel="noopener">Code ↗</a>
+                  </sc-if>
+                </div>
+                <div class="details" id="project-tech" data-open="{{ showDetails }}">
+                  <h4>Access and availability</h4>
+                  <p>{{ p.extra }}</p>
+                  <h4>Technologies</h4>
+                  <p>{{ p.stack }}</p>
+                  <sc-if value="{{ p.tutorial }}" hint-placeholder-val="{{ false }}">
+                    <a href="https://castellanosfelipe.github.io/Ritma/" target="_blank" rel="noopener">View tutorials (ES) ↗</a>
+                  </sc-if>
+                  <sc-if value="{{ p.desktop }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ p.desktop }}" target="_blank" rel="noopener">Download for desktop ↗</a>
+                  </sc-if>
+                  <button class="ficha-btn" type="button" onClick="{{ p.openCase }}">Full project case study</button>
+                </div>
+              </div>
+            </article>
+          </sc-if>
+        </sc-for>
       </div>
     </div>
   </section>
@@ -499,7 +449,7 @@
 
   <!-- ═══════ FICHAS DE PROYECTO (MODAL) ═══════ -->
   <sc-if value="{{ fichaOpen }}" hint-placeholder-val="{{ false }}">
-    <div data-screen-label="Ficha de proyecto" onClick="{{ closeFicha }}" style="position:fixed;inset:0;z-index:120;background:rgba(23,20,28,0.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:var(--modal-pad,28px);">
+    <div data-screen-label="Ficha de proyecto" role="dialog" aria-modal="true" aria-labelledby="project-title" onClick="{{ closeFicha }}" style="position:fixed;inset:0;z-index:120;background:rgba(23,20,28,0.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:var(--modal-pad,28px);">
       <sc-if value="{{ fichaAgile }}" hint-placeholder-val="{{ false }}">
         <div onClick="{{ stopProp }}" style="width:min(680px,100%);max-height:100%;background:#fdfdfc;border:1px solid #e5e2dc;border-radius:20px;box-shadow:0 40px 90px -24px rgba(23,20,28,0.5);display:flex;flex-direction:column;overflow:hidden;animation:panelIn 0.32s cubic-bezier(0.2,0.9,0.3,1) both;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
@@ -512,26 +462,26 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Jira resuelve todo excepto lo que más necesita un equipo pequeño: empezar a trabajar rápido. Licencias caras, configuración de días y funciones que nunca se usan. Los equipos de 5 a 25 personas necesitan un backlog, un tablero y saber cómo va el sprint, no una plataforma enterprise.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Una herramienta ágil self-hosted que se instala en minutos, corre en tu propia infraestructura y cubre exactamente los flujos que un equipo de desarrollo usa todos los días.</p>
-            <div class="ficha-h">Funcionalidades</div>
+            <div class="ficha-h">The problem</div>
+            <p>Small teams want to get started quickly. Jira can take days to configure, and expensive licenses often cover features the team never uses. A team of 5 to 25 needs a backlog, a board and a clear view of sprint progress.</p>
+            <div class="ficha-h">The solution</div>
+            <p>A self-hosted agile project management tool that installs in minutes, runs on your own infrastructure and supports the workflows developers use every day.</p>
+            <div class="ficha-h">Features</div>
             <ul>
-              <li><strong>Backlog y sprints</strong>: búsqueda en tiempo real, mover tareas entre sprints con un clic; al completar un sprint las tareas sin terminar migran automáticamente.</li>
-              <li><strong>Kanban del sprint activo</strong>: drag &amp; drop en touch, desktop y teclado; límite WIP con alertas de color; creación rápida en columna.</li>
-              <li><strong>Panel de detalle sin modal</strong>: edición con auto-guardado, registro de tiempo, comentarios, adjuntos, subtareas, bloqueos e historial de auditoría.</li>
-              <li><strong>Gantt por responsable</strong>: zoom de día a trimestre, detección de sobrecarga y conflictos, exportación CSV.</li>
-              <li><strong>PERT de dependencias</strong>: grafo automático desde el campo «Bloqueada por», con el camino crítico y los cuellos de botella a la vista.</li>
-              <li><strong>Tablero ejecutivo</strong>: heatmap de carga diaria por persona (Daily Resource Load Index), seguimiento de estimaciones, tareas sin estimar y cubos de envejecimiento.</li>
-              <li>Tema claro/oscuro e idioma ES/EN sin parpadeo, autenticación local o LDAP / Active Directory, rate limiting en login y backups configurables.</li>
+              <li><strong>Backlog and sprints</strong> support live search and one-click moves between sprints. Unfinished tasks roll over automatically when a sprint ends.</li>
+              <li><strong>The active sprint board</strong> lets you drag and drop tasks by touch, mouse or keyboard. Color alerts flag work-in-progress limits, and you can add tasks directly to a column.</li>
+              <li><strong>A side panel</strong> lets you edit tasks with autosave, log time and review comments, attachments, subtasks, blockers and the audit trail.</li>
+              <li><strong>Gantt charts by assignee</strong> let you zoom from a day to a quarter, spot overload and scheduling conflicts, and export data to CSV.</li>
+              <li><strong>A PERT diagram</strong> builds the dependency graph from the “Blocked by” field and highlights the critical path and bottlenecks.</li>
+              <li><strong>The executive dashboard</strong> shows a daily workload heatmap by person (Daily Resource Load Index), tracks estimates, flags unestimated tasks and groups work by age.</li>
+              <li>Switch between light and dark themes or English and Spanish without flicker. Use local or LDAP / Active Directory authentication, login rate limits and configurable backups.</li>
             </ul>
             <div class="ficha-h">Stack</div>
-            <div class="tags"><span>Next.js 15</span><span>React 19</span><span>Tailwind</span><span>TanStack Query v5</span><span>dnd-kit</span><span>PostgreSQL</span><span>Prisma 6</span><span>NextAuth v4</span><span>Zod</span><span>TS estricto</span></div>
-            <div class="ficha-h">Cómo probarlo</div>
-            <p>Requiere Node 20+ y PostgreSQL 15+. Clonar, instalar, migrar la base con seed y correr, o entrar directo a la demo con el usuario de prueba que aparece en el README.</p>
+            <div class="tags"><span>Next.js 15</span><span>React 19</span><span>Tailwind</span><span>TanStack Query v5</span><span>dnd-kit</span><span>PostgreSQL</span><span>Prisma 6</span><span>NextAuth v4</span><span>Zod</span><span>Strict TypeScript</span></div>
+            <div class="ficha-h">How to try it</div>
+            <p>Use the demo account listed in the README, or run it locally with Node.js 20+ and PostgreSQL 15+. Clone the repository, install dependencies, migrate and seed the database, then start the app.</p>
             <div class="ficha-h">Roadmap</div>
-            <p>Próximamente: notificaciones push, múltiples proyectos, integración GitHub/GitLab, API pública REST y vista mobile. Licencia MIT.</p>
+            <p>Plans include push notifications, multiple projects, GitHub and GitLab integrations, a public REST API and a mobile view. MIT license.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://agileflow.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
@@ -552,22 +502,22 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Jira guarda todos tus datos pero no te dice nada útil: sus reportes nativos muestran listas, no si el equipo está sobrecargado, cuánto se desvían las estimaciones o qué issue bloquea todo el sprint. Para eso normalmente necesitas un analista o una herramienta de €800/mes.</p>
-            <div class="ficha-h">La solución</div>
-            <p>«La capa de inteligencia que le faltaba a Jira»: un proxy local + dashboard, de solo lectura, que se conecta a tu workspace en 30 segundos y convierte los datos crudos en inteligencia accionable. El token vive solo en memoria de sesión.</p>
-            <div class="ficha-h">Funcionalidades</div>
+            <div class="ficha-h">The problem</div>
+            <p>Jira’s standard reports can leave key questions unanswered. Is anyone overloaded? How far off were the estimates? Which issue is holding up the entire sprint? Getting answers often requires an analyst or a tool that costs €800 a month.</p>
+            <div class="ficha-h">The solution</div>
+            <p>A local proxy and a read-only dashboard connect to your Jira workspace in 30 seconds. The dashboard turns raw data into estimates, workload comparisons and dependency maps. The token stays in memory only for the session.</p>
+            <div class="ficha-h">Features</div>
             <ul>
-              <li><strong>Panel ejecutivo</strong>: precisión de estimación (horas gastadas vs estimadas), carga diaria de recursos vs jornada de 8h y cubos de envejecimiento (0–7d · 7–30d · 30+d).</li>
-              <li><strong>Sprint Analytics</strong>: Gantt con subtareas anidadas, agrupación por responsable o épica, vistas de semana a trimestre y export CSV.</li>
-              <li><strong>Cycle Time &amp; Flow</strong>: grafo PERT de dependencias con score de cuello de botella por issue, para detectar qué ticket se lleva el sprint si se atrasa.</li>
-              <li>Filtros globales sobre todas las vistas a la vez, interfaz ES/EN en tiempo real, tema claro/oscuro y 7 exportaciones CSV distintas.</li>
-              <li><strong>Modo demo</strong>: 25 issues ficticios para explorar todo sin credenciales; es lo que corre en la demo de GitHub Pages.</li>
+              <li><strong>The executive dashboard</strong> compares logged hours with estimates, measures daily workloads against an eight-hour day and groups issues by age (0–7, 7–30 and 30+ days).</li>
+              <li><strong>Sprint Analytics</strong> includes a Gantt chart with nested subtasks, grouping by assignee or epic, views from a week to a quarter and CSV export.</li>
+              <li><strong>Cycle Time &amp; Flow</strong> maps dependencies in a PERT diagram and scores each issue as a potential bottleneck so you can see which delays could affect the entire sprint.</li>
+              <li>Apply filters across all views, switch instantly between English and Spanish, choose a light or dark theme and export seven different CSV reports.</li>
+              <li><strong>Demo mode</strong> includes 25 sample issues so you can explore without credentials. The GitHub Pages demo uses this mode.</li>
             </ul>
-            <div class="ficha-h">Arquitectura</div>
-            <p>Navegador → server.js → Jira Cloud REST API v3. El servidor usa solo la librería estándar de Node: sin framework, sin bundler, sin npm install. Requisito único: Node ≥ 18.</p>
+            <div class="ficha-h">Architecture</div>
+            <p>Browser → server.js → Jira Cloud REST API v3. The server uses only the Node.js standard library. Node.js 18 or later is the only requirement. There’s no framework, bundler or npm install step.</p>
             <div class="ficha-h">Roadmap</div>
-            <p>Próximamente: Team Health (velocidad y burndown real), Epics &amp; Roadmap y Work Distribution. Licencia MIT.</p>
+            <p>Planned features include Team Health with velocity and actual burndown, Epics &amp; Roadmap, and Work Distribution. MIT license.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://flowboard.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
@@ -588,23 +538,23 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Quien quiere mejorar su salud calcula su IMC en un sitio, sus calorías en otro y sus macros en una app de pago, y los datos no se comunican entre sí. Además, los resultados llegan sin explicación de qué significan ni qué hacer con ellos.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Cuatro calculadoras conectadas por un estado compartido: IMC → Grasa Corporal → Calorías Diarias → Macros. Los datos que ingresas una vez fluyen automáticamente a las siguientes. Gratis, sin registro y sin publicidad.</p>
-            <div class="ficha-h">Fórmulas científicas</div>
+            <div class="ficha-h">The problem</div>
+            <p>People often use one site for BMI, another for calories and a paid app for macros. Each tool asks for the same information, and few explain what the results mean or how to use them.</p>
+            <div class="ficha-h">The solution</div>
+            <p>Four calculators share the same inputs. Enter your measurements once and carry them from BMI to body fat, daily calories and macros. BodyCalc is free, ad-free and requires no account.</p>
+            <div class="ficha-h">Scientific formulas</div>
             <ul>
-              <li><strong>IMC</strong>: Quetelet con clasificación OMS.</li>
-              <li><strong>Grasa corporal</strong>: método US Navy (Hodgdon &amp; Beckett, 1984) con clasificación ACSM por sexo.</li>
-              <li><strong>Calorías</strong>: Mifflin-St Jeor (1990) + factores de actividad PAL para el TDEE, con desglose de TMB, déficit, mantenimiento y superávit.</li>
-              <li><strong>Macros</strong>: ratios ISSN por objetivo, en gramos y kcal de proteínas, grasas y carbohidratos.</li>
+              <li><strong>BMI</strong> uses the Quetelet formula and WHO categories.</li>
+              <li><strong>Body fat</strong> uses the US Navy method (Hodgdon &amp; Beckett, 1984) and ACSM categories by sex.</li>
+              <li><strong>Calories</strong> use Mifflin-St Jeor (1990) and physical activity levels to estimate total daily energy expenditure (TDEE). The breakdown shows basal metabolic rate, deficit, maintenance and surplus.</li>
+              <li><strong>Macros</strong> use goal-specific ISSN ratios to show grams and calories from protein, fat and carbohydrates.</li>
             </ul>
-            <div class="ficha-h">Características</div>
+            <div class="ficha-h">Features</div>
             <ul>
-              <li>Herencia de datos en cadena con Vuex (sexo, altura, peso, edad, TDEE).</li>
-              <li>Interfaz ES/EN persistida en localStorage.</li>
-              <li>Recursos científicos citados por calculadora: PubMed, OMS, ACSM y videos educativos.</li>
-              <li>Diseño oscuro con design tokens CSS y deploy automático a GitHub Pages con GitHub Actions.</li>
+              <li>Vuex shares sex, height, weight, age and TDEE across calculators.</li>
+              <li>The app saves your language preference (English or Spanish) in localStorage.</li>
+              <li>Each calculator cites its sources, including PubMed, WHO, ACSM and educational videos.</li>
+              <li>A dark theme uses CSS design tokens. GitHub Actions deploys the site automatically to GitHub Pages.</li>
             </ul>
             <div class="ficha-h">Stack</div>
             <div class="tags"><span>Vue 2.6</span><span>Vuex 3</span><span>Vue Router 3</span><span>vue-i18n</span><span>Bootstrap-Vue</span><span>TypeScript 4.1</span><span>GitHub Actions</span></div>
@@ -621,31 +571,31 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
             <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
               <span style="font-family:'Newsreader',serif;font-size:24px;">Pomodoro Llanero</span>
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Escritorio</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Desktop</span>
             </div>
             <button onClick="{{ closeFicha }}" aria-label="Close case file" style="display:flex;align-items:center;justify-content:center;border:1px solid #e0dce8;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;color:#4a4654;flex:none;" style-hover="background:#17141c;color:#fff;border-color:#17141c;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Las apps de productividad suelen romper la concentración en vez de protegerla: notificaciones, cuentas, sincronización en la nube y descansos que terminan en un scroll infinito que roba más tiempo del que devolvió.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Un temporizador preciso, privado y sereno. El descanso no te lanza a otra pantalla adictiva: te muestra un chigüiro, una corocora o una tonina de la Orinoquía, con su nombre científico y un dato curioso, y te devuelve descansado a la siguiente faena. 100% offline, cero telemetría, cero cuentas.</p>
-            <div class="ficha-h">Características (v0.3.0)</div>
+            <div class="ficha-h">The problem</div>
+            <p>Productivity apps can interrupt the very work they’re meant to support. Notifications, accounts and cloud syncing compete for attention. A quick break can turn into an endless scroll.</p>
+            <div class="ficha-h">The solution</div>
+            <p>A quiet, precise timer that keeps your data private. Each break introduces an animal from the Orinoco region, such as a capybara, scarlet ibis or river dolphin, with its scientific name and a fun fact. The desktop app works entirely offline, with no telemetry or accounts.</p>
+            <div class="ficha-h">Features (v0.3.0)</div>
             <ul>
-              <li><strong>Temporizador de precisión</strong>: motor de reloj monotónico que sobrevive a suspender/reactivar el equipo sin acumular desfase.</li>
-              <li><strong>Fauna del Llano</strong>: 22 especies ilustradas sin repetir hasta agotar el set, galería personalizable vía JSON.</li>
-              <li><strong>Modo bloqueo del descanso</strong>: la app toma la pantalla (siempre encima, en todos los escritorios) y recupera el foco si intentas cambiar de app.</li>
-              <li><strong>Identidad llanera viva</strong>: la interfaz respira con el día (amanecer, mediodía, ocaso, noche) y usa vocabulario propio: faena, descanso, siesta llanera.</li>
-              <li>Estadísticas, rachas y meta diaria (SQLite); bandeja del sistema, notificaciones nativas, autostart, atajos e idioma ES/EN.</li>
+              <li><strong>The precision timer</strong> uses a monotonic clock to prevent drift when the computer sleeps and wakes.</li>
+              <li><strong>Wildlife of the Llanos</strong> includes 22 illustrated species. You’ll see all 22 before any repeat. Customize the gallery with JSON.</li>
+              <li><strong>Break lock</strong> keeps the app on top across all desktops and brings it back into focus if you try to switch apps.</li>
+              <li><strong>Local character</strong> comes through in the changing light from dawn to night and regional terms such as faena, descanso and siesta llanera.</li>
+              <li>Track stats, streaks and daily goals in SQLite. The app supports the system tray, native notifications, automatic startup, keyboard shortcuts, English and Spanish.</li>
             </ul>
-            <div class="ficha-h">Arquitectura</div>
-            <p>Dominio en TypeScript puro, sin React ni Tauri, 100% testeable en Node con Vitest. La UI es React 18 + Tailwind + Zustand y el núcleo nativo es Tauri 2 (Rust), con persistencia en JSON y SQLite.</p>
-            <div class="ficha-h">Descargas</div>
-            <p>Instaladores para macOS (Apple Silicon e Intel, .dmg) y Windows 10/11 (setup.exe y MSI), más versión web local-first para probar sin instalar.</p>
+            <div class="ficha-h">Architecture</div>
+            <p>The core logic is pure TypeScript and runs independently of React and Tauri, so you can test it entirely in Node.js with Vitest. The interface uses React 18, Tailwind and Zustand. Tauri 2 (Rust) handles native features, and JSON and SQLite store the data.</p>
+            <div class="ficha-h">Downloads</div>
+            <p>Install on macOS (Apple Silicon or Intel, .dmg) or Windows 10/11 (setup.exe or MSI). Try the local-first web version without installing anything.</p>
             <div class="ficha-h">Roadmap</div>
-            <p>En progreso: firma y notarización para macOS y Homebrew Cask. Próximamente: modo de imágenes generativo opt-in, más especies y soporte Linux. Licencia MIT.</p>
+            <p>Work is underway on macOS signing and notarization and a Homebrew Cask. Plans include optional AI-generated images, more species and Linux support. MIT license.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_aarch64.dmg" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">macOS ↓</a>
@@ -659,7 +609,7 @@
         <div onClick="{{ stopProp }}" style="width:min(680px,100%);max-height:100%;background:#fdfdfc;border:1px solid #e5e2dc;border-radius:20px;box-shadow:0 40px 90px -24px rgba(23,20,28,0.5);display:flex;flex-direction:column;overflow:hidden;animation:panelIn 0.32s cubic-bezier(0.2,0.9,0.3,1) both;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
             <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-              <span style="font-family:'Newsreader',serif;font-size:24px;">Scripts para Excel</span>
+              <span style="font-family:'Newsreader',serif;font-size:24px;">Excel Scripts</span>
               <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python</span>
             </div>
             <button onClick="{{ closeFicha }}" aria-label="Close case file" style="display:flex;align-items:center;justify-content:center;border:1px solid #e0dce8;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;color:#4a4654;flex:none;" style-hover="background:#17141c;color:#fff;border-color:#17141c;">
@@ -667,25 +617,25 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">Qué es</div>
-            <p>Utilidades en Python para un flujo completo de gestión documental: digitalizar resoluciones en PDF, renombrarlas por su número, inventariar sus rutas en Excel y estructurar y limpiar ese inventario.</p>
-            <div class="ficha-h">Herramienta principal: excel_paths.py</div>
-            <p>Una CLI unificada que reemplaza varios scripts sueltos. Nunca sobrescribe el archivo de entrada y tolera celdas vacías o numéricas. Subcomandos:</p>
+            <div class="ficha-h">Overview</div>
+            <p>Python utilities for managing scanned documents. Digitize resolutions as PDFs, rename them by resolution number, list their paths in Excel and organize and clean the inventory.</p>
+            <div class="ficha-h">Main tool · excel_paths.py</div>
+            <p>One command-line tool replaces several standalone scripts. It leaves the input file untouched and handles blank and numeric cells. The following subcommands cover common tasks.</p>
             <ul>
-              <li><strong>inventory</strong>: recorre un directorio y vuelca todas las rutas a Excel.</li>
-              <li><strong>last-segment</strong>: deja solo el nombre de archivo de cada ruta.</li>
-              <li><strong>group-by-segment</strong>: agrupa filas por el N-ésimo segmento de la ruta.</li>
-              <li><strong>split-until</strong>: trocea la ruta en columnas hasta una palabra clave.</li>
-              <li><strong>move-prefix / drop-sparse-rows</strong>: mueve celdas por prefijo y elimina filas con pocos datos.</li>
+              <li><strong>inventory</strong> scans a directory and writes all file paths to Excel.</li>
+              <li><strong>last-segment</strong> keeps only the file name from each path.</li>
+              <li><strong>group-by-segment</strong> groups rows by a path segment you specify by position.</li>
+              <li><strong>split-until</strong> splits a path into columns up to a keyword.</li>
+              <li><strong>move-prefix / drop-sparse-rows</strong> move cells by prefix and remove rows with too little data, respectively.</li>
             </ul>
-            <div class="ficha-h">Además</div>
+            <div class="ficha-h">Other tools</div>
             <ul>
-              <li>Renombrado masivo de PDFs de resoluciones con deduplicación y registro de mapeo original→renombrado.</li>
-              <li>Copia avanzada de carpetas Anexos entre directorios y sincronización de filas nuevas entre Excels conservando formato.</li>
-              <li>Empaquetable como .exe con PyInstaller para usuarios sin Python.</li>
+              <li>Rename resolution PDFs in bulk, remove duplicates and keep a record of each original and new file name.</li>
+              <li>Copy Anexos folders between directories and sync new rows between workbooks while preserving formatting.</li>
+              <li>Package the tools as an .exe with PyInstaller for users who don’t have Python installed.</li>
             </ul>
-            <div class="ficha-h">Dependencias</div>
-            <p>Solo dos externas, openpyxl y PyMuPDF; el resto es librería estándar de Python.</p>
+            <div class="ficha-h">Dependencies</div>
+            <p>The only external dependencies are openpyxl and PyMuPDF. Everything else comes from the Python standard library.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://github.com/castellanosfelipe/Scritps-Manipulation-Excel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
@@ -705,22 +655,22 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Quien hace senderismo y quiere dar el salto a la alta montaña no sabe en quién confiar: el mercado está lleno de «turismo de aventura» que esconde el riesgo, minimiza la preparación y no muestra el precio hasta el final.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Lo contrario: rutas reales de los nevados de la Cordillera Central con su dificultad, altitud y precio a la vista desde el primer segundo. El héroe de la página es el dato más honesto: 5.364 msnm, la altitud del Nevado del Huila, contando hasta su cima.</p>
-            <div class="ficha-h">Qué encuentras</div>
+            <div class="ficha-h">The problem</div>
+            <p>Hikers looking to try high-altitude mountaineering often struggle to find a guide they can trust. Many adventure tour operators gloss over the risks, downplay the preparation involved, and wait until the last step to reveal the price.</p>
+            <div class="ficha-h">The solution</div>
+            <p>Compare routes on the snowcapped peaks of Colombia’s Cordillera Central with difficulty, elevation, and price visible from the start. At the top of the page, a counter climbs to 5,364 meters above sea level, the summit of Nevado del Huila.</p>
+            <div class="ficha-h">What you’ll find</div>
             <ul>
-              <li>Tarjetas de expedición con nivel (iniciación, técnica, alta montaña), duración y precio sin letra pequeña, filtrables por dificultad.</li>
-              <li>Guías con certificaciones ASEGUM y UIAA y testimonios que hablan de preparación y de cuándo dar la vuelta.</li>
-              <li>Línea de tiempo de 5 pasos, de la evaluación física a la cumbre, incluyendo que a veces toca bajar y que eso también es llegar.</li>
-              <li>Formulario con validación al vuelo + enlace directo de WhatsApp; respuesta en menos de 24 horas.</li>
-              <li>Mobile-first: la mayoría llega desde Instagram o WhatsApp, así que el celular es el escenario principal.</li>
+              <li>Filter expeditions by difficulty. Each card shows the level (introductory, technical, or high-altitude), trip length, and price up front.</li>
+              <li>Meet ASEGUM- and UIAA-certified guides and read firsthand accounts of how to prepare and when to turn back.</li>
+              <li>Follow five steps from your fitness assessment to the summit, including when to head back down and why that can be a successful outcome too.</li>
+              <li>Get a reply within 24 hours through a form that checks your entries as you type or a direct WhatsApp link.</li>
+              <li>Most visitors come from Instagram or WhatsApp, so I designed the site for phones first.</li>
             </ul>
-            <div class="ficha-h">Diseño como filtro</div>
-            <p>La página tiene una sola conversión: que un visitante calificado deje sus datos. El turista casual que busca «paseo fácil» se autoexcluye; el montañista serio reconoce el vocabulario y se queda. Un lead menos pero mejor vale más que diez confundidos.</p>
-            <div class="ficha-h">Stack y roadmap</div>
-            <p>HTML, CSS y JavaScript sin frameworks, desplegado en Netlify; capturas del README regenerables con Playwright. Próximamente: Netlify Forms, página por guía, versión en inglés y calendario de salidas con cupos. Licencia MIT.</p>
+            <div class="ficha-h">How the design helps visitors decide</div>
+            <p>The page has one goal. Help hikers who are ready for the challenge get in touch. Casual visitors can tell right away if they want an easier outing, while experienced climbers recognize the terminology and keep reading. One well-informed inquiry is worth more than ten confused ones.</p>
+            <div class="ficha-h">Tech stack and roadmap</div>
+            <p>The site uses plain HTML, CSS, and JavaScript and runs on Netlify. Playwright can regenerate the README screenshots. Plans include Netlify Forms, individual guide profiles, an English version, and a departure calendar with available spots. MIT license.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://altonivel.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
@@ -741,23 +691,23 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Muchas integraciones dependen de rutas FTP, SFTP, WebDAV o bases de datos que fallan en silencio. Cuando el error se descubre horas después, el equipo ya perdió tiempo, trazabilidad y capacidad de explicar qué ocurrió.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Un monitor que centraliza esas conexiones en un panel local, las prueba de forma periódica, clasifica la causa de los fallos, conserva historial e incidentes y genera reportes de estabilidad listos para compartir. Diseñado para operar 24/7 en Windows, incluso sin internet, con un ejecutable portable.</p>
-            <div class="ficha-h">Funcionalidades</div>
+            <div class="ficha-h">The problem</div>
+            <p>Many integrations depend on FTP, SFTP, or WebDAV paths or database connections that can fail silently. By the time someone notices hours later, the team has lost valuable time and often lacks the records to explain what happened.</p>
+            <div class="ficha-h">The solution</div>
+            <p>Track connections in one local dashboard. The monitor checks them regularly, identifies the cause of failures, logs incidents and check history, and generates stability reports you can share. The portable Windows app can run around the clock, even without internet access.</p>
+            <div class="ficha-h">Features</div>
             <ul>
-              <li><strong>Multiprotocolo</strong>: FTP, FTPS, SFTP, WebDAV(S) y bases PostgreSQL, MySQL, MariaDB, SQL Server y Oracle desde una sola interfaz.</li>
-              <li><strong>Monitoreo de bajo impacto</strong>: una sesión por host, espaciado, jitter y backoff, para que el monitor nunca se convierta en carga durante una caída.</li>
-              <li><strong>Objetivos verificables</strong>: comprueba rutas, carpetas o tablas concretas para distinguir «el servidor responde» de «el recurso esperado existe».</li>
-              <li><strong>Incidentes con causa</strong>: clasifica fallos como DNS, timeout, autenticación, TLS o ruta inexistente, con apertura y cierre registrados.</li>
-              <li><strong>Reportes HTML y PDF por cliente</strong>: uptime, downtime, MTTR, incidentes y metodología de cálculo incluida.</li>
-              <li>Exportación/importación JSON, alias virtuales, alertas por toast, bandeja, SMTP o webhook, y modo demo con datos ficticios.</li>
+              <li><strong>Multiple protocols.</strong> Monitor FTP, FTPS, SFTP, WebDAV(S), PostgreSQL, MySQL, MariaDB, SQL Server, and Oracle from one interface.</li>
+              <li><strong>Low-impact monitoring.</strong> One session per host, spaced checks, jitter, and retry backoff help keep load down during outages.</li>
+              <li><strong>Resource checks.</strong> Verify that a specific path, folder, or table exists on a server that responds to requests.</li>
+              <li><strong>Incident details.</strong> See when each incident started and ended and whether it involved DNS, a timeout, authentication, TLS, or a missing path.</li>
+              <li><strong>HTML and PDF reports for each client.</strong> Share uptime, downtime, mean time to repair (MTTR), incidents, and how each metric is calculated.</li>
+              <li>Import and export JSON, use virtual aliases, receive alerts via desktop notifications, system tray, SMTP, or webhook, and try demo mode with sample data.</li>
             </ul>
             <div class="ficha-h">Stack</div>
-            <div class="tags"><span>FastAPI</span><span>Uvicorn</span><span>APScheduler</span><span>Paramiko</span><span>HTTPX</span><span>SQLite WAL</span><span>DPAPI</span><span>Chart.js local</span><span>PyInstaller</span></div>
-            <div class="ficha-h">Cómo probarlo</div>
-            <p>ZIP portable para Windows 10 Pro x64: no requiere internet ni Python en la máquina destino; basta descomprimir y ejecutar el instalador PowerShell. Para explorar sin servidores reales, el modo demo siembra conexiones ficticias, historial e incidentes de ejemplo. 147 tests pasando. Licencia MIT.</p>
+            <div class="tags"><span>FastAPI</span><span>Uvicorn</span><span>APScheduler</span><span>Paramiko</span><span>HTTPX</span><span>SQLite WAL</span><span>DPAPI</span><span>Local Chart.js</span><span>PyInstaller</span></div>
+            <div class="ficha-h">How to try it</div>
+            <p>The portable ZIP for Windows 10 Pro x64 works without internet access or a local Python installation. Unzip it and run the PowerShell installer. Explore sample connections, check history, and incidents in demo mode without connecting to real servers. All 147 tests pass. MIT license.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://github.com/castellanosfelipe/StabilityMonitor/releases/download/v2.0.0/StabilityMonitor-v2.0.0-win64.zip" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
@@ -778,22 +728,22 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Un CV estático dice qué cargos tuviste, pero no muestra cómo piensas. Quien evalúa a un Product Manager necesita ver su método, sus decisiones y sus productos funcionando, y eso suele estar disperso entre LinkedIn, GitHub y documentos sueltos. Cada salto entre plataformas es fricción, y la fricción mata conversión.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Esta misma página: un funnel de una sola página con una sola conversión: que el visitante correcto escriba. Método de trabajo con entregables concretos, proyectos con ficha de caso de producto, ensayos que muestran criterio y un chat que responde las preguntas típicas de un reclutador sin esperar respuesta de nadie.</p>
-            <div class="ficha-h">Características</div>
+            <div class="ficha-h">The problem</div>
+            <p>A résumé lists your past roles, but gives little insight into how you think. Hiring teams need to see how a product manager works, makes decisions, and builds products they can try. That evidence is often scattered across LinkedIn, GitHub, and individual documents. Every extra step is a chance to lose a visitor.</p>
+            <div class="ficha-h">The solution</div>
+            <p>Explore how I work, try the products I’ve built and read about the decisions behind them. The chat answers questions about my experience and shows you how to get in touch.</p>
+            <div class="ficha-h">Features</div>
             <ul>
-              <li><strong>Chat asistente integrado</strong>: trayectoria, proyectos, skills, método y contacto con chips guiados y enrutado de preguntas libres, sin backend.</li>
-              <li><strong>Fichas de proyecto en modal</strong>: cada proyecto presentado como caso de producto (problema → solución → funcionalidades → stack → roadmap), tomado del README real de su repositorio.</li>
-              <li><strong>Ensayos de producto</strong> con páginas propias sobre experimentación, Product-Market Fit e IA aplicada al día a día de un PM.</li>
-              <li><strong>Diseño editorial</strong>: tipografía serif/mono, animaciones de entrada y cursor fluido.</li>
-              <li><strong>Publicación automática</strong>: cada push a main despliega en GitHub Pages sin build step; de fricción detectada a mejora publicada en minutos.</li>
+              <li><strong>Built-in chat.</strong> Ask about my experience, projects, skills, process, or contact details. Choose a suggested topic or type your own question. The chat runs entirely in your browser.</li>
+              <li><strong>Interactive catalog</strong> with an illustration, three actions and a practical example for each project. View a screenshot, read the technical details or share a direct link.</li>
+              <li><strong>Product essays.</strong> Read dedicated articles on experimentation, product-market fit, and how product managers use AI in their daily work.</li>
+              <li><strong>Editorial design.</strong> Serif and monospaced type, entrance animations, and smooth cursor movement.</li>
+              <li><strong>Automatic publishing.</strong> Each push to main deploys to GitHub Pages without a build step, so I can ship improvements in minutes.</li>
             </ul>
             <div class="ficha-h">Stack</div>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span><span>Playwright (capturas)</span></div>
-            <div class="ficha-h">La demo</div>
-            <p>Estás dentro de ella. Esta ficha, el chat flotante y todo lo que has recorrido son el producto funcionando.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span><span>Playwright (screenshots)</span></div>
+            <div class="ficha-h">Live demo</div>
+            <p>You’re already using it. This panel, the floating chat, and every section you’ve explored are part of the live product.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
@@ -806,7 +756,7 @@
         <div onClick="{{ stopProp }}" style="width:min(680px,100%);max-height:100%;background:#fdfdfc;border:1px solid #e5e2dc;border-radius:20px;box-shadow:0 40px 90px -24px rgba(23,20,28,0.5);display:flex;flex-direction:column;overflow:hidden;animation:panelIn 0.32s cubic-bezier(0.2,0.9,0.3,1) both;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
             <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-              <span style="font-family:'Newsreader',serif;font-size:24px;">Consultoría B2B</span>
+              <span style="font-family:'Newsreader',serif;font-size:24px;">B2B Consulting</span>
               <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Astro · TS</span>
             </div>
             <button onClick="{{ closeFicha }}" aria-label="Close case file" style="display:flex;align-items:center;justify-content:center;border:1px solid #e0dce8;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;color:#4a4654;flex:none;" style-hover="background:#17141c;color:#fff;border-color:#17141c;">
@@ -814,22 +764,22 @@
             </button>
           </div>
           <div class="ficha-body">
-            <div class="ficha-h">El problema</div>
-            <p>Muchas PYMEs B2B crecen más rápido que sus sistemas: la operación se sostiene con hojas de cálculo, trabajo manual y procesos que nadie documentó. Cuando buscan ayuda, encuentran agencias opacas que no explican qué entregan, en qué plazo ni a qué precio.</p>
-            <div class="ficha-h">La solución</div>
-            <p>Una landing bilingüe de una sola conversión: que el cliente correcto escriba. Presenta el servicio en tres etapas claras —diagnóstico, sistema en producción y evolución— con precios en la moneda del visitante y un formulario que entrega el lead por correo, sin intermediarios ni promesas vagas.</p>
-            <div class="ficha-h">Funcionalidades</div>
+            <div class="ficha-h">The problem</div>
+            <p>Small and midsize B2B companies often outgrow their systems. Teams rely on spreadsheets, manual work, and processes no one has documented. When they look for help, agencies often leave them guessing about deliverables, timelines, and costs.</p>
+            <div class="ficha-h">The solution</div>
+            <p>This bilingual landing page helps prospective clients decide whether to get in touch. It walks them through an initial assessment, the launch of a working system, and ongoing improvements. Visitors see prices in their own currency and can send an inquiry directly by email through the contact form.</p>
+            <div class="ficha-h">Features</div>
             <ul>
-              <li><strong>Bilingüe ES/EN</strong> con hreflang y la misma sección preservada al cambiar de idioma.</li>
-              <li><strong>Precios en moneda local</strong>: selector COP/MXN/PEN/USD con conversión a la tasa del día y caché local.</li>
-              <li><strong>Contacto sin fricción</strong>: formulario con campo de teléfono e indicativo por país, validación y envío por función serverless (Resend).</li>
-              <li><strong>SEO para humanos y para IA</strong>: JSON-LD (ProfessionalService, Person, FAQPage), sitemap con lastmod, robots con crawlers IA y llms.txt.</li>
-              <li><strong>Rendimiento con guardas de CI</strong>: Lighthouse ≥95, LCP&lt;1,5 s, CLS&lt;0,1 y accesibilidad verificada con axe en cada build.</li>
+              <li><strong>Spanish and English.</strong> Visitors stay in the same section when switching languages. The site uses hreflang tags for both versions.</li>
+              <li><strong>Local pricing.</strong> Choose COP, MXN, PEN, or USD. Prices use the day’s exchange rate, which the site caches locally.</li>
+              <li><strong>Direct contact.</strong> The form includes a country calling code selector, validates phone numbers, and sends inquiries through a serverless function using Resend.</li>
+              <li><strong>Search and AI visibility.</strong> The site includes JSON-LD (ProfessionalService, Person, FAQPage), a sitemap with lastmod dates, robots.txt rules for AI crawlers, and llms.txt.</li>
+              <li><strong>Automated performance checks.</strong> Every build checks for a Lighthouse score ≥95, LCP &lt;1.5 s, and CLS &lt;0.1, and runs accessibility tests with axe.</li>
             </ul>
             <div class="ficha-h">Stack</div>
-            <div class="tags"><span>Astro</span><span>TypeScript</span><span>CSS scoped</span><span>Vercel serverless</span><span>Resend</span><span>Cloudflare DNS</span></div>
-            <div class="ficha-h">Cómo probarlo</div>
-            <p>Está en vivo en consultoria.felipepena.co, con versión en inglés en /en/. Todo el código —sitio, función de contacto y gates de CI— es público en el repositorio.</p>
+            <div class="tags"><span>Astro</span><span>TypeScript</span><span>Scoped CSS</span><span>Serverless on Vercel</span><span>Resend</span><span>Cloudflare DNS</span></div>
+            <div class="ficha-h">How to try it</div>
+            <p>Visit consultoria.felipepena.co or go to /en/ for English. The public repository contains the full site, the contact function, and the automated CI checks.</p>
           </div>
           <div style="display:flex;gap:18px;padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex-wrap:wrap;flex:none;">
               <a href="https://consultoria.felipepena.co/en/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
@@ -1001,7 +951,7 @@
 
   <!-- ═══════ CHAT FLOTANTE ═══════ -->
   <sc-if value="{{ showChatBtn }}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{ openChat }}" title="Ask me anything" style="position:fixed;right:26px;bottom:26px;z-index:100;width:60px;height:60px;border-radius:50%;background:#5b4bd6;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -10px rgba(91,75,214,0.55);" style-hover="background:#17141c;transform:scale(1.06);" style-active="transform:scale(0.95);">
+    <button class="chat-launcher" onClick="{{ openChat }}" title="Ask me anything" style="position:fixed;right:var(--chat-edge,26px);bottom:var(--chat-edge,26px);z-index:100;width:var(--chat-size,60px);height:var(--chat-size,60px);border-radius:50%;background:#5b4bd6;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -10px rgba(91,75,214,0.55);" style-hover="background:#17141c;transform:scale(1.06);" style-active="transform:scale(0.95);">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
     </button>
   </sc-if>
@@ -1040,87 +990,17 @@
                 <div style="background:#f1eff5;border-radius:16px 16px 16px 4px;padding:12px 15px;font-size:14px;line-height:1.58;color:#2b2733;max-width:88%;white-space:pre-line;">{{ msg.text }}</div>
 
                 <sc-if value="{{ msg.isProjects }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">AgileFlow</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">TypeScript</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Gestión ágil self-hosted para equipos de 5–25 personas: sprints, Kanban, Gantt, PERT y tablero ejecutivo con heatmap de carga. Next.js 15 + PostgreSQL, con LDAP y migración desde Jira.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://agileflow.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a><a href="https://github.com/castellanosfelipe/AgileFlow" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">FlowBoard · Jira Analytics</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">JavaScript</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">La capa de inteligencia que le faltaba a Jira: proxy local de solo lectura + dashboard con precisión de estimación, carga por persona y grafo PERT de cuellos de botella. Node stdlib, cero dependencias.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://flowboard.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a><a href="https://github.com/castellanosfelipe/flowboard-jira-analytics" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">BodyCalc</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Vue · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">4 calculadoras de salud encadenadas (IMC → grasa → calorías → macros) con fórmulas científicas citadas: OMS, US Navy, Mifflin-St Jeor, ISSN. Sin registro ni publicidad.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://bodycalc.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a><a href="https://github.com/castellanosfelipe/Body_Calc" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Pomodoro Llanero</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Escritorio</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Temporizador de escritorio 100% offline y sin telemetría que premia cada descanso con una de 22 especies del Llano. React + Tauri 2 (Rust), con estadísticas, rachas y modo bloqueo de pantalla.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;"><a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_aarch64.dmg" style="color:#5b4bd6;text-decoration:none;">macOS ↓</a><a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_x64-setup.exe" style="color:#5b4bd6;text-decoration:none;">Windows ↓</a><a href="https://pomodoro.felipepena.co" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Web ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Scripts para Excel</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Flujo de gestión documental: renombrado masivo de PDFs de resoluciones e inventario y limpieza de rutas en Excel con una CLI unificada de 6 subcomandos. Solo openpyxl y PyMuPDF.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://github.com/castellanosfelipe/Scritps-Manipulation-Excel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Alto Nivel</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">CSS · JS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Sitio conceptual de expediciones a los nevados de la Cordillera Central: dificultad, altitud y precio a la vista desde el primer segundo, diseñado para filtrar al visitante correcto. Sin frameworks.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://altonivel.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Live ↗</a><a href="https://github.com/castellanosfelipe/Concept-Site-AltoNivel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">StabilityMonitor</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Monitor offline 24/7 para Windows que centraliza FTP/SFTP/WebDAV y bases de datos: clasifica la causa de cada fallo, guarda historial e incidentes y genera reportes de estabilidad HTML/PDF. FastAPI + SQLite, portable y sin internet.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;"><a href="https://github.com/castellanosfelipe/StabilityMonitor/releases/download/v2.0.0/StabilityMonitor-v2.0.0-win64.zip" style="color:#5b4bd6;text-decoration:none;">Windows ↓</a><a href="https://github.com/castellanosfelipe/StabilityMonitor" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Portfolio</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">HTML · JS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Este mismo sitio: un funnel de una página con chat integrado, fichas de caso de producto y ensayos, desplegado en GitHub Pages sin build step. La demo la estás usando ahora mismo.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Live ↗</a><a href="https://github.com/castellanosfelipe/Portfolio" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Consultoría B2B</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Astro · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Landing bilingüe de consultoría para operaciones B2B: diagnóstico, software interno e integraciones con IA. Astro + TypeScript, precios en moneda local y formulario de contacto con función serverless.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://consultoria.felipepena.co/en/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
-            <a href="https://github.com/castellanosfelipe/felipe-pena-landing" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">DrivePulse</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python · Windows</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Agente Windows offline que recupera unidades SMB tras reinicios o caídas del NAS. Instalador gráfico, diagnóstico por CLI y credenciales cifradas con DPAPI, con mapeos para el usuario y servicios como ABBYY.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/DrivePulse/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/DrivePulse" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">FORJA</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">React · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">PWA para entrenamiento de fuerza: plan semanal de 2 a 6 días, registro de series, progresión de cargas y evolución corporal. React + TypeScript y API Node, con passkeys, 195 ejercicios y cambios offline que se sincronizan al volver la red.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://forja.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Live ↗</a>
-            <a href="https://github.com/castellanosfelipe/Forja" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Recolecta</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python · FastAPI</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Automatiza la recepción de archivos desde FTP/FTPS, SFTP, WebDAV(S) y SMB. Panel local, agenda por conexión, cola persistente, validación de integridad e historial por archivo. Incluye notebooks Python programados; funciona sin internet hacia los orígenes accesibles.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/Recolecta/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/Recolecta" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Ritma</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">React · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Ritma helps you track your habits. Add up reading sessions, count weekly walks and see your progress even on days when you fall short of your goal. Try the demo without signing up.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;">
-                        <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a>
-                        <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a>
+                  <div class="chat-projects">
+                    <sc-for list="{{ chatProjects }}" as="item">
+                      <div>
+                        <button type="button" onClick="{{ item.select }}">{{ item.name }} →</button>
+                        <p>{{ item.lead }}</p>
+                        <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.cta }} ↗</a>
+                        <sc-if value="{{ item.showCode }}" hint-placeholder-val="{{ false }}">
+                          <a href="{{ item.code }}" target="_blank" rel="noopener">Code ↗</a>
+                        </sc-if>
                       </div>
-                    </div>
+                    </sc-for>
                   </div>
                 </sc-if>
 
@@ -1215,12 +1095,239 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Felipe Peña&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;felipe@felipepena.co&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;chatEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Funcional&quot;}}">
+const PROJECTS = [
+  {
+    id: "ritma", repo: "Ritma", site: "ritma",
+    art: "ritma", tile: 0, width: 1920, height: 1488,
+    name: "Ritma", short: "Track daily habits",
+    type: "Habits", platform: "Web", cta: "Try the demo",
+    alt: "A reader sits by a window overlooking a valley at sunset.",
+    shot: "Today’s goals and habits",
+    lead: "See how much progress you make on each habit, even on days when you only get halfway to your goal.",
+    actions: [
+      { verb: "Set a daily or weekly goal", text: "in minutes or repetitions." },
+      { verb: "Add up multiple sessions", text: "with the timer or log them by hand." },
+      { verb: "Compare two weeks", text: "to see which days you practiced and how much time you spent on each habit." }
+    ],
+    example: "Read for 18 minutes in the morning and 12 at night. Ritma adds both sessions together and marks your 30-minute goal as complete.",
+    extra: "Try the demo without signing up. With an account, you can pick up on another device and link the iPhone and Mac widgets after installing them through Xcode.",
+    stack: "React · TypeScript · Node.js · PostgreSQL · WidgetKit"
+  },
+  {
+    id: "agileflow", repo: "AgileFlow", site: "agileflow",
+    art: "work", tile: 0, width: 1280, height: 800,
+    name: "AgileFlow", short: "Plan tasks and sprints",
+    type: "Project management", platform: "Web", cta: "Try the demo",
+    alt: "A team plans its next sprint around a task board.",
+    shot: "Sprint planning",
+    lead: "Organize your team’s work from the first task to delivery and spot delays early.",
+    actions: [
+      { verb: "Plan your sprint", text: "by picking the most important tasks and assigning each one to a team member." },
+      { verb: "Move tasks across the Kanban board", text: "so everyone can see what’s next, what’s in progress and what’s done." },
+      { verb: "Check dependencies", text: "on the timeline and adjust dates when a task falls behind." }
+    ],
+    example: "Before adding another task to the sprint, check who has time to take it on and which deliverables depend on that person.",
+    extra: "You can import your work from Jira and host AgileFlow on your own infrastructure. The executive dashboard brings sprint metrics together in one place.",
+    stack: "TypeScript · Next.js · PostgreSQL"
+  },
+  {
+    id: "flowboard", repo: "flowboard-jira-analytics", site: "flowboard",
+    art: "work", tile: 1, width: 1400, height: 900,
+    name: "FlowBoard", short: "Spot delays in Jira",
+    type: "Team analytics", platform: "Web", cta: "Try the demo",
+    alt: "An analyst reviews the team’s timeline and workload.",
+    shot: "Cycle times and dependencies",
+    lead: "Find out what’s slowing down your sprint using the data your team already logs in Jira.",
+    actions: [
+      { verb: "Compare estimated hours", text: "with the time your team logged for each task." },
+      { verb: "Find bottlenecks", text: "by tracing dependencies between tasks." },
+      { verb: "Group the timeline", text: "by person or epic and export the data as a CSV file." }
+    ],
+    example: "If a delivery is running late, see which task took longer than expected and which others are waiting for it to finish.",
+    extra: "FlowBoard has read-only access to Jira. You can analyze cycle times and team workloads without changing the original issues.",
+    stack: "JavaScript · Node.js · Jira API"
+  },
+  {
+    id: "bodycalc", repo: "Body_Calc", site: "bodycalc",
+    art: "living", tile: 0, width: 1440, height: 900,
+    name: "BodyCalc", short: "Get calories and macros",
+    type: "Nutrition", platform: "Web · No sign-up", cta: "Try BodyCalc",
+    alt: "Fruit, a measuring tape and a phone showing a macronutrient breakdown at breakfast.",
+    shot: "BodyCalc calculators",
+    lead: "Estimate your body composition and convert your calorie target into grams of protein, carbs and fat.",
+    actions: [
+      { verb: "Enter your measurements once", text: "to see your body mass index and estimated body fat percentage." },
+      { verb: "Estimate how many calories you burn each day", text: "based on your activity level." },
+      { verb: "Compare your macro targets", text: "as you adjust your weight goal." }
+    ],
+    example: "Switch from maintaining your weight to building muscle and see how your daily calorie target changes with the same measurements.",
+    extra: "All four calculators share your inputs and show the formulas and their sources. Results are estimates for general guidance.",
+    stack: "Vue · TypeScript"
+  },
+  {
+    id: "pomodoro", repo: "Pomodoro_llanero", site: "pomodoro",
+    art: "living", tile: 3, width: 1080, height: 758,
+    name: "Pomodoro Llanero", short: "Balance work and breaks",
+    type: "Focus", platform: "Web and desktop", cta: "Open timer",
+    alt: "A scarlet ibis stands next to a tomato-shaped timer in a wetland in the Colombian Llanos.",
+    shot: "Work session timer",
+    lead: "Set aside time for one task and discover the wildlife of Colombia’s Llanos one break at a time.",
+    actions: [
+      { verb: "Choose a task", text: "and set the length of your focus sessions and breaks." },
+      { verb: "Start the timer", text: "to get a reminder when it’s time to rest or get back to work." },
+      { verb: "Check your stats", text: "to see how many sessions you completed and how much time you spent working." }
+    ],
+    example: "Spend 25 minutes writing a report, then use your break to learn about one of 22 species from the Llanos.",
+    extra: "The desktop app works offline and stores your data on your computer. It runs on Windows and macOS.",
+    stack: "React · Tauri · Rust"
+  },
+  {
+    id: "excel", repo: "Scritps-Manipulation-Excel", site: "repo",
+    art: "work", tile: 2, width: 911, height: 738,
+    name: "Excel Scripts", short: "Catalog files in Excel",
+    type: "Document management", platform: "Command line", cta: "View scripts",
+    alt: "Files from a folder become rows in a spreadsheet.",
+    shot: "Sample Excel inventory",
+    lead: "Turn folders with hundreds of documents into an Excel inventory that helps you find each file.",
+    actions: [
+      { verb: "Rename PDFs in batches", text: "using the resolution number in each document." },
+      { verb: "Build an inventory", text: "of file names and paths for an entire folder." },
+      { verb: "Split paths into columns", text: "to sort documents by box, folder and file." }
+    ],
+    example: "When you receive a batch of scans from an archive box, create one row per file and filter by folder in Excel.",
+    extra: "Run the Python commands in a terminal. The repository lists the requirements and includes examples for each task.",
+    stack: "Python · openpyxl · PyMuPDF"
+  },
+  {
+    id: "alto-nivel", repo: "Concept-Site-AltoNivel", site: "altonivel",
+    art: "living", tile: 2, width: 2560, height: 2284,
+    name: "Alto Nivel", short: "Compare mountain routes",
+    type: "Expeditions", platform: "Concept site", cta: "Explore routes",
+    alt: "Two climbers cross an Andean ridge among frailejones and snowcapped peaks.",
+    shot: "Routes, difficulty and prices",
+    lead: "Find a high-altitude expedition in Colombia that fits your experience, schedule and budget.",
+    actions: [
+      { verb: "Compare routes", text: "by difficulty, elevation and duration." },
+      { verb: "Check prices", text: "to choose a trip within your budget." },
+      { verb: "Meet the guides", text: "and see how you would request a reservation." }
+    ],
+    example: "If you only have a weekend, start with the shorter trips and compare how demanding each route is.",
+    extra: "Alto Nivel is a concept site that demonstrates the trip planning experience. The booking process is a simulation.",
+    stack: "HTML · CSS · JavaScript"
+  },
+  {
+    id: "stabilitymonitor", repo: "StabilityMonitor", site: "releases",
+    art: "living", tile: 5, width: 1500, height: 961,
+    name: "StabilityMonitor", short: "Monitor your servers",
+    type: "Monitoring", platform: "Windows", cta: "View downloads",
+    alt: "An uptime dashboard shows a server outage and recovery.",
+    shot: "Service status dashboard",
+    lead: "Get notified when a server or database stops responding and see how long each outage lasts.",
+    actions: [
+      { verb: "Set up connection checks", text: "for your file servers and databases." },
+      { verb: "Get alerts", text: "and review when an incident started, what failed and when service resumed." },
+      { verb: "Generate reports for each client", text: "with uptime history in PDF or HTML." }
+    ],
+    example: "If a client reports an overnight outage, check exactly when it happened and how long the service was down.",
+    extra: "The monitor runs locally on Windows. It supports FTP, SFTP and WebDAV services as well as database connections.",
+    stack: "Python · FastAPI · SQLite"
+  },
+  {
+    id: "portfolio", repo: "Portfolio", site: "repo",
+    art: "living", tile: 4, width: 2880, height: 1800,
+    name: "Portfolio", short: "Explore my projects",
+    type: "Experience", platform: "Bilingual website", cta: "View code",
+    alt: "A writer drafts an essay beside a laptop with Bogotá in the background.",
+    shot: "Felipe Peña’s homepage",
+    lead: "Get to know how I build products through hands-on demos, essays and examples of real decisions.",
+    actions: [
+      { verb: "Explore each project", text: "and find its demo, downloads or source code in the project details." },
+      { verb: "Read my essays", text: "on product strategy, experimentation and artificial intelligence." },
+      { verb: "Ask the chat", text: "about my experience, how I work or how to reach me." }
+    ],
+    example: "If you’re considering me for a role, you can see how I solved a problem, try the result and review the code on the same page.",
+    extra: "The site includes a homepage in English and Spanish, product case studies and essays. The chat answers common questions about my work.",
+    stack: "HTML · CSS · JavaScript · GitHub Pages"
+  },
+  {
+    id: "consultoria", repo: "felipe-pena-landing", site: "consultoria",
+    art: "work", tile: 3, width: 1440, height: 938,
+    name: "B2B Consulting", short: "Choose what to automate",
+    type: "Operations", platform: "Bilingual website", cta: "View services",
+    alt: "An operations manager and a consultant review the workflow at a manufacturing plant.",
+    shot: "Business services",
+    lead: "See whether your business could benefit from automating a repetitive task, connecting systems or building an internal tool.",
+    actions: [
+      { verb: "Identify a process", text: "that relies on emails, spreadsheets or copying data by hand." },
+      { verb: "Review the assessment", text: "to understand the steps, the cost and what you’ll receive." },
+      { verb: "Describe your needs", text: "in the contact form to find out whether your project is feasible." }
+    ],
+    example: "If your team copies orders between two systems, explore the integration service and describe which details you need to transfer.",
+    extra: "The site explains how I assess feasibility and how we agree on scope, timelines and the handoff of the source code.",
+    stack: "Astro · TypeScript"
+  },
+  {
+    id: "drivepulse", repo: "DrivePulse", site: "releases",
+    art: "work", tile: 4, width: 1010, height: 505,
+    name: "DrivePulse", short: "Reconnect network drives",
+    type: "Connectivity", platform: "Windows", cta: "View downloads",
+    alt: "A laptop showing a shared folder connects by cable to a network storage device.",
+    shot: "DrivePulse setup wizard",
+    lead: "Keep shared folders available on Windows after a restart or network outage.",
+    actions: [
+      { verb: "Assign a drive letter", text: "to each shared folder your users or services need." },
+      { verb: "Restore connections automatically", text: "when the network comes back online." },
+      { verb: "Check the diagnostics", text: "to identify the affected drive and review reconnection attempts." }
+    ],
+    example: "If a scanner saves files to a network drive, DrivePulse can reconnect that drive when the computer restarts.",
+    extra: "A local agent monitors SMB drives and protects credentials with Windows tools. You need authorized access to each network resource.",
+    stack: "Python · Windows · SMB · DPAPI"
+  },
+  {
+    id: "forja", repo: "Forja", site: "forja",
+    art: "living", tile: 1, width: 1440, height: 960,
+    name: "FORJA", short: "Plan strength workouts",
+    type: "Strength training", platform: "Installable web app", cta: "Open FORJA",
+    alt: "A woman trains with a dumbbell at a gym at sunrise.",
+    shot: "Exercise guide and set log",
+    lead: "Build a strength routine with the equipment you have and track your progress from one workout to the next.",
+    actions: [
+      { verb: "Plan two to six training days", text: "per week based on your goals and experience." },
+      { verb: "Check the exercise guide", text: "and log the weight and reps for each set." },
+      { verb: "See what you lifted last time", text: "and check the suggested weight for your next workout." }
+    ],
+    example: "The next time you squat, check how much weight you used for your last set and decide whether to keep it the same or go heavier.",
+    extra: "You can install FORJA from a supported browser. If you lose your connection, pending changes sync when you’re back online.",
+    stack: "React · TypeScript · Node.js"
+  },
+  {
+    id: "recolecta", repo: "Recolecta", site: "releases",
+    art: "work", tile: 5, width: 1440, height: 1000,
+    name: "Recolecta", short: "Schedule file downloads",
+    type: "File transfers", platform: "Windows", cta: "View downloads",
+    alt: "Documents from several servers arrive in a single inbox.",
+    shot: "Incoming files dashboard",
+    lead: "Collect files from multiple servers in one place and check which downloads are complete.",
+    actions: [
+      { verb: "Schedule each source", text: "with its own download time and time zone." },
+      { verb: "Simulate a transfer", text: "to validate paths and preview which files would download." },
+      { verb: "Verify each file", text: "by size or checksum and review retries in its transfer history." }
+    ],
+    example: "If three vendors send documents overnight, check in the morning to see what arrived, what failed and what’s still pending.",
+    extra: "Manage the service from a local Windows dashboard. Recolecta preserves the source server’s folder structure.",
+    stack: "Python · FastAPI · SQLite · SFTP · FTP · SMB · WebDAV"
+  }
+];
+
 class Component extends DCLogic {
-  state = { chatOpen: false, messages: [], input: "", ficha: null, menuOpen: false, langBanner: false };
+  state = {
+    chatOpen: false, messages: [], input: "", ficha: null, menuOpen: false, langBanner: false,
+    project: PROJECTS[0].id, showShot: false, showDetails: false
+  };
 
   ANSWERS = {
     me: "Empecé gestionando entregas de software. Hoy me obsesiona algo más difícil de mover: por qué un producto crece.\n\nActualmente soy responsable de la evolución del portafolio de producto IFindIT (Search, Chat, Data Catalog y Dashboards). Mi historia en tres actos:",
-    projects: "Aquí pruebo ideas de punta a punta, del problema al deploy. Trece proyectos, todo el código en GitHub. En la sección de proyectos cada tarjeta tiene su ficha completa con el detalle del README:",
+    projects: "Explore thirteen projects. Select a name to see what you can do, view a screenshot and read the technical details.",
     skills: "Mi caja de herramientas combina producto, datos y ejecución:",
     fun: "Fuera del embudo: construí Pomodoro Llanero, un temporizador local-first que premia cada descanso con una de 22 especies del Llano 🦜, y Alto Nivel, un sitio conceptual de expediciones a los nevados de la Cordillera Central.\n\nMi filosofía aplica igual fuera del trabajo: pequeños experimentos que se acumulan.",
     metodo: "Trabajo con un ciclo de cuatro pasos, repetido con disciplina:\n\n01 · Escuchar: la fricción real vive en las entrevistas con usuarios, los tickets de soporte y la pre-venta. De ahí sale un mapa de fricciones priorizado.\n\n02 · Medir: instrumentar el embudo y las cohortes antes de opinar. Un baseline claro y el cuello de botella señalado con datos.\n\n03 · Experimentar: hipótesis falsables con criterio de éxito definido antes de escribir código. La salida es una decisión honesta: escalar, iterar o descartar.\n\n04 · Componer: lo que gana se integra al producto y al playbook; lo que pierde deja un aprendizaje documentado.\n\nEl crecimiento no se hackea: se compone.",
@@ -1256,7 +1363,8 @@ class Component extends DCLogic {
   route(q) {
     const t = q.toLowerCase();
     if (/(metodo|método|proceso|como trabajas|cómo trabajas|enfoque|framework|experiment|ciclo)/.test(t)) return "metodo";
-    if (/(proyect|project|portfoli|repo|github|construi|app|drivepulse|forja|recolecta|ritma|consultor)/.test(t)) return "projects";
+    if (/(proyect|project|portfoli|repo|github|construi|app|consultor)/.test(t) ||
+        PROJECTS.some(p => t.includes(p.id) || t.includes(p.name.toLowerCase()))) return "projects";
     if (/(skill|habilidad|herramient|stack|sabes)/.test(t)) return "skills";
     if (/(contact|correo|email|mail|linkedin|hablemos|escrib)/.test(t)) return "contact";
     if (/(quien|quién|who|eres|sobre ti|trayectoria|historia|cv|resume|experiencia)/.test(t)) return "me";
@@ -1264,17 +1372,48 @@ class Component extends DCLogic {
     return "fallback";
   }
 
+  openCase(id) {
+    this.setState({ ficha: id });
+    requestAnimationFrame(() => document.querySelector('[role="dialog"] button')?.focus());
+  }
+
+  closeCase() {
+    this.setState({ ficha: null });
+    requestAnimationFrame(() => document.querySelector("#project-details .ficha-btn")?.focus({ preventScroll: true }));
+  }
+
+  selectProject(id, updateHash = true) {
+    if (updateHash) history.replaceState(history.state, "", "#" + id);
+    const fromChat = this.state.chatOpen;
+    this.setState({ project: id, showShot: false, showDetails: false, chatOpen: false });
+    requestAnimationFrame(() => {
+      const pick = document.getElementById(id);
+      const panel = document.getElementById("project-details");
+      if (!pick || !panel) return;
+      const stacked = getComputedStyle(panel.parentElement).display !== "grid";
+      const top = panel.getBoundingClientRect().top;
+      if (stacked || fromChat || top < 70 || top > innerHeight / 2) {
+        (stacked ? pick : panel).scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      if (fromChat) pick.focus({ preventScroll: true });
+    });
+  }
+
   componentDidMount() {
-    // El montaje reemplaza el HTML inicial y el navegador pierde el ancla de Ritma.
-    if (window.location.hash === "#ritma") {
-      document.fonts.ready.then(() => {
-        document.getElementById("ritma")?.scrollIntoView({ block: "center", behavior: "instant" });
-      });
-    }
+    // El montaje sustituye las anclas iniciales. Esperar las fuentes evita saltos.
+    this._anchor = () => {
+      const id = window.location.hash.slice(1);
+      if (PROJECTS.some(p => p.id === id)) this.selectProject(id, false);
+      else if (id === "proyectos") document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    };
+    document.fonts.ready.then(this._anchor);
+    window.addEventListener("hashchange", this._anchor);
     this._esc = (e) => {
       if (e.key !== "Escape") return;
-      if (this.state.ficha) this.setState({ ficha: null });
+      if (this.state.ficha) this.closeCase();
       else if (this.state.chatOpen) this.setState({ chatOpen: false });
+      else if (this.state.showShot) this.setState({ showShot: false });
+      else if (this.state.showDetails) this.setState({ showDetails: false });
     };
     window.addEventListener("keydown", this._esc);
     // Sugerencia pasiva de idioma: nunca redirige, solo ofrece.
@@ -1286,6 +1425,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    window.removeEventListener("hashchange", this._anchor);
     window.removeEventListener("keydown", this._esc);
     clearTimeout(this._t);
   }
@@ -1323,8 +1463,28 @@ class Component extends DCLogic {
       isContact: m.tool === "contact"
     }));
 
+    const projects = PROJECTS.map(p => {
+      const code = "https://github.com/castellanosfelipe/" + p.repo;
+      const url = p.site === "repo" ? code : p.site === "releases" ? code + "/releases/latest"
+        : "https://" + p.site + ".felipepena.co/" + (p.site === "consultoria" && document.documentElement.lang === "en" ? "en/" : "");
+      return {
+        ...p, code, url, showCode: url !== code, screen: "/projects/screens/" + p.id + ".webp",
+        tutorial: p.id === "ritma", desktop: p.id === "pomodoro" ? code + "/releases/latest" : null,
+        active: p.id === this.state.project,
+        select: () => this.selectProject(p.id),
+        openCase: () => this.openCase(p.id)
+      };
+    });
+
     return {
       name, firstName, initials, email, messages,
+      projects, projectCount: projects.length,
+      // El chat se desplaza al final del mensaje al recibir una respuesta.
+      chatProjects: [...projects.slice(1), projects[0]],
+      showShot: this.state.showShot,
+      showDetails: this.state.showDetails,
+      toggleShot: () => this.setState({ showShot: !this.state.showShot }),
+      toggleDetails: () => this.setState({ showDetails: !this.state.showDetails }),
       chatOpen: chatEnabled && this.state.chatOpen,
       showChatBtn: chatEnabled && !this.state.chatOpen,
       chatEmpty: this.state.messages.length === 0,
@@ -1359,36 +1519,23 @@ class Component extends DCLogic {
       },
       pointerFine: typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches,
       fichaOpen: this.state.ficha !== null,
-      fichaAgile: this.state.ficha === "agile",
-      fichaFlow: this.state.ficha === "flow",
-      fichaBody: this.state.ficha === "body",
-      fichaPomo: this.state.ficha === "pomo",
+      fichaAgile: this.state.ficha === "agileflow",
+      fichaFlow: this.state.ficha === "flowboard",
+      fichaBody: this.state.ficha === "bodycalc",
+      fichaPomo: this.state.ficha === "pomodoro",
       fichaExcel: this.state.ficha === "excel",
-      fichaAlto: this.state.ficha === "alto",
-      fichaStab: this.state.ficha === "stab",
+      fichaAlto: this.state.ficha === "alto-nivel",
+      fichaStab: this.state.ficha === "stabilitymonitor",
       fichaPortfolio: this.state.ficha === "portfolio",
       fichaConsultoria: this.state.ficha === "consultoria",
-      fichaDrive: this.state.ficha === "drive",
+      fichaDrive: this.state.ficha === "drivepulse",
       fichaForja: this.state.ficha === "forja",
       fichaRecolecta: this.state.ficha === "recolecta",
       fichaRitma: this.state.ficha === "ritma",
-      openFichaAgile: () => this.setState({ ficha: "agile" }),
-      openFichaFlow: () => this.setState({ ficha: "flow" }),
-      openFichaBody: () => this.setState({ ficha: "body" }),
-      openFichaPomo: () => this.setState({ ficha: "pomo" }),
-      openFichaExcel: () => this.setState({ ficha: "excel" }),
-      openFichaAlto: () => this.setState({ ficha: "alto" }),
-      openFichaStab: () => this.setState({ ficha: "stab" }),
-      openFichaPortfolio: () => this.setState({ ficha: "portfolio" }),
-      openFichaConsultoria: () => this.setState({ ficha: "consultoria" }),
-      openFichaDrive: () => this.setState({ ficha: "drive" }),
-      openFichaForja: () => this.setState({ ficha: "forja" }),
-      openFichaRecolecta: () => this.setState({ ficha: "recolecta" }),
-      openFichaRitma: () => this.setState({ ficha: "ritma" }),
-      closeFicha: () => this.setState({ ficha: null }),
+      closeFicha: () => this.closeCase(),
       stopProp: (e) => e.stopPropagation(),
       askMe: () => this.ask("me", "¿Quién eres? Cuéntame más sobre ti."),
-      askProjects: () => this.ask("projects", "¿Cuáles son tus proyectos?"),
+      askProjects: () => this.ask("projects", "What projects have you built?"),
       askSkills: () => this.ask("skills", "¿Cuáles son tus skills?"),
       askFun: () => this.ask("fun", "¿Qué haces fuera del trabajo?"),
       askMetodo: () => this.ask("metodo", "¿Cómo trabajas? Cuéntame de tu método."),

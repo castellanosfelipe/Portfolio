@@ -34,7 +34,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
 
     # ---- Screenshots fijos (retina 2x) ----
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2)
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, locale="es-CO")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
     page.wait_for_timeout(3500)  # fuentes + animaciones de entrada
@@ -46,13 +46,20 @@ with sync_playwright() as p:
         el = page.locator(sec)
         el.scroll_into_view_if_needed()
         page.wait_for_timeout(800)
-        el.screenshot(path=f"{SHOTS}/{name}.png")
+        if sec == "#proyectos":
+            # Evitar que la barra fija y el chat tapen el catálogo en la imagen.
+            el.screenshot(path=f"{SHOTS}/{name}.png", scale="css",
+                          style="nav,.chat-launcher{visibility:hidden}")
+        else:
+            el.screenshot(path=f"{SHOTS}/{name}.png")
         print(f"{name} OK")
 
     # Modal de ficha abierto
     page.locator("#proyectos").scroll_into_view_if_needed()
     page.wait_for_timeout(500)
-    page.get_by_text("Ficha completa del proyecto").first.click()
+    page.locator("#agileflow").click()
+    page.locator("#proyectos .more").click()
+    page.locator("#proyectos .ficha-btn").click()
     page.wait_for_timeout(900)
     page.screenshot(path=f"{SHOTS}/ficha-modal.png")
     print("ficha-modal OK")
@@ -69,20 +76,28 @@ with sync_playwright() as p:
     ctx.close()
 
     # ---- GIF 1: recorrido -> ficha modal ----
-    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1, locale="es-CO")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
     page.wait_for_timeout(3000)
     frames = [page.screenshot()]
-    page.locator("#proyectos").scroll_into_view_if_needed()
+    page.locator("#proyectos").evaluate("el => el.scrollIntoView({behavior:'instant'})")
     page.wait_for_timeout(700)
     frames.append(page.screenshot())
-    page.mouse.wheel(0, 260)
-    page.wait_for_timeout(500)
+    page.locator("#agileflow").click()
+    page.wait_for_timeout(300)
     frames.append(page.screenshot())
-    page.get_by_text("Ficha completa del proyecto").first.click()
+    page.locator(".photo-button").click()
+    page.locator("#project-shot img").evaluate("img => img.decode()")
+    frames.append(page.screenshot())
+    page.locator(".photo-button").click()
+    page.locator("#proyectos .more").click()
+    page.locator("#project-tech").evaluate("el => el.scrollIntoView({block:'end',behavior:'instant'})")
+    frames.append(page.screenshot())
+    page.locator("#proyectos .ficha-btn").click()
     page.wait_for_timeout(800)
     frames.append(page.screenshot())
+    page.locator(".ficha-body").hover()
     for _ in range(3):
         page.mouse.wheel(0, 420)
         page.wait_for_timeout(450)
@@ -91,7 +106,7 @@ with sync_playwright() as p:
     ctx.close()
 
     # ---- GIF 2: chat en acción ----
-    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1, locale="es-CO")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
     page.wait_for_timeout(3000)

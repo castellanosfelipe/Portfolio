@@ -62,6 +62,7 @@
 <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/projects/catalog.css">
 <script src="/vendor/react.production.min.js"></script>
 <script src="/vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -99,7 +100,6 @@
     .nav-sheet a{font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:300;color:#17141c;text-decoration:none;padding:13px 4px;border-bottom:1px solid #e9e6e0;display:flex;justify-content:space-between;align-items:center;}
     .nav-sheet a .num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;letter-spacing:0.14em;}
     .nav-sheet a.sheet-cta{margin-top:18px;border:none;background:#17141c;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px;justify-content:center;}
-    .proyectos-grid{display:grid;grid-template-columns:var(--cols-3,1fr);gap:16px;margin-top:42px;}
     /* ===== Responsive (estrategia C: vars con fallback = desktop actual) ===== */
     @media (max-width:767px){
       :root{
@@ -118,17 +118,18 @@
         --nav-mobile-d:flex;
         --nav-sheet-d:flex;
         --anim-hero:none;
+        --chat-size:48px;
+        --chat-edge:14px;
+      }
+    }
+    @media (max-width:380px){
+      :root{
+        --nav-gap:10px;
+        --nav-pad:14px;
       }
     }
     @media (min-width:768px) and (max-width:1023px){
       :root{ --cols-metodo:1fr 1fr; --cols-3:1fr 1fr; }
-      .proyectos-grid > :last-child:nth-child(odd){grid-column:1/-1;}
-    }
-    @media (min-width:1024px){
-      .proyectos-grid{grid-template-columns:repeat(6,1fr);}
-      .proyectos-grid > div{grid-column:span 2;}
-      /* Si sobra una tarjeta, distribuye las últimas cuatro en dos filas de dos. */
-      .proyectos-grid:has(> :last-child:nth-child(3n+1)) > :nth-last-child(-n+4){grid-column:span 3;}
     }
   </style>
 </helmet>
@@ -140,7 +141,7 @@
 
   <!-- NAV -->
   <nav data-screen-label="Nav" style="position:sticky;top:0;z-index:50;background:rgba(246,245,243,0.88);backdrop-filter:blur(12px);border-bottom:1px solid #e5e2dc;">
-    <div style="max-width:1140px;margin:0 auto;padding:15px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+    <div style="max-width:1140px;margin:0 auto;padding:15px var(--nav-pad,32px);display:flex;justify-content:space-between;align-items:center;gap:var(--nav-gap,24px);">
       <a href="#inicio" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#17141c;">
         <span style="width:34px;height:34px;border:1.5px solid #5b4bd6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:14px;">FP</span>
         <span style="font-family:'Newsreader',Georgia,serif;font-size:21px;">Felipe Peña</span>
@@ -297,133 +298,82 @@
   </section>
 
   <!-- PROYECTOS -->
-  <section id="proyectos" data-screen-label="Proyectos" style="position:relative;z-index:2;background:#fdfdfc;border-top:1px solid #eceae5;border-bottom:1px solid #eceae5;">
-    <div style="max-width:1140px;margin:0 auto;padding:80px 32px 88px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;">
+  <section id="proyectos" data-screen-label="Proyectos" aria-labelledby="catalog-title">
+    <div class="catalog-body">
+      <div class="catalog-head">
         <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#9b95a6;margin-bottom:14px;">Proyectos personales</div>
-          <h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:38px;line-height:1.15;margin:0;">Donde pruebo ideas <span style="font-style:italic;color:#5b4bd6;">de punta a punta.</span></h2>
+          <div class="overline">Proyectos personales <i></i> {{ projectCount }}</div>
+          <h2 id="catalog-title">Donde pruebo ideas <em>de punta a punta.</em></h2>
         </div>
-        <a href="https://github.com/castellanosfelipe" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#5b4bd6;text-decoration:none;" style-hover="color:#17141c;">github.com/castellanosfelipe ↗</a>
+        <a class="github" href="https://github.com/castellanosfelipe" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <div class="proyectos-grid">
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">AgileFlow</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">TypeScript</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Gestión ágil completa: sprints, Kanban, Gantt, PERT y tablero ejecutivo, con migración desde Jira.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://agileflow.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/AgileFlow" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaAgile }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">FlowBoard</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">JavaScript</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Analítica visual para Jira: Gantt, PERT, seguimiento diario y tablero ejecutivo de un vistazo.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://flowboard.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/flowboard-jira-analytics" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaFlow }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">BodyCalc</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Vue · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Calculadoras de composición corporal encadenadas: IMC, grasa, calorías y macros. Sin registro.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://bodycalc.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Body_Calc" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaBody }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Pomodoro Llanero</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Escritorio</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Pomodoro local-first sin telemetría que premia cada descanso con fauna del Llano colombiano.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_aarch64.dmg" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">macOS ↓</a>
-            <a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_x64-setup.exe" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://pomodoro.felipepena.co" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Web ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaPomo }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Scripts para Excel</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Automatización de documentos Excel: menos trabajo manual, menos errores.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://github.com/castellanosfelipe/Scritps-Manipulation-Excel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaExcel }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Alto Nivel</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">CSS · JS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Sitio conceptual de expediciones de alta montaña: dificultad, altitud y precio a la vista.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://altonivel.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">En vivo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Concept-Site-AltoNivel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaAlto }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">StabilityMonitor</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Monitor offline para Windows: disponibilidad de FTP/SFTP/WebDAV y bases de datos, con alertas, historial y reportes.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/StabilityMonitor/releases/download/v2.0.0/StabilityMonitor-v2.0.0-win64.zip" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/StabilityMonitor" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaStab }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Portfolio</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">HTML · JS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Este mismo sitio: un funnel de una página con chat integrado, fichas de proyecto y ensayos. Sin build step.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">En vivo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Portfolio" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaPortfolio }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Consultoría B2B</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Astro · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Landing bilingüe que diseñé y construí de punta a punta para vender software interno y automatización de operaciones. Astro estático, Lighthouse 95+, formulario por función serverless.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;">
-            <a href="https://consultoria.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">En vivo ↗</a>
-            <a href="https://github.com/castellanosfelipe/felipe-pena-landing" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaConsultoria }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">DrivePulse</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python · Windows</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Unidades SMB disponibles en Windows: detección de fallos, reconexión automática y credenciales protegidas, sin internet.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/DrivePulse/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/DrivePulse" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaDrive }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">FORJA</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">React · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Planifica tu rutina de fuerza, registra cada serie y sigue tu progreso en una PWA con entrenamiento guiado y sincronización.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://forja.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">En vivo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Forja" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaForja }}">Ficha completa del proyecto</button>
-        </div>
-        <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Recolecta</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">Python · FastAPI</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Recepción de archivos para Windows: agenda por conexión, transferencias SFTP/FTP/SMB/WebDAV e integridad verificable desde un panel local.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/Recolecta/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/Recolecta" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaRecolecta }}">Ficha completa del proyecto</button>
-        </div>
-        <div id="ritma" style="scroll-margin-top:96px;background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Ritma</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">React · TS</span></div>
-          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Sigue tus hábitos con metas diarias o semanales. Registra minutos o repeticiones y compara tu progreso semana a semana.</p>
-          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-          <button class="ficha-btn" onClick="{{ openFichaRitma }}">Ficha completa del proyecto</button>
-        </div>
+      <div class="split" style="--project-count:{{ projectCount }};">
+        <sc-for list="{{ projects }}" as="p">
+          <button class="pick" id="{{ p.id }}" type="button" aria-pressed="{{ p.active }}" aria-controls="project-details" onClick="{{ p.select }}">
+            <span class="art mini {{ p.art }}" data-tile="{{ p.tile }}" aria-hidden="true"></span>
+            <span class="pick-text">
+              <span class="pick-title">{{ p.name }}</span>
+              <span class="pick-note">{{ p.short }}</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+          <sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}">
+            <article class="product" id="project-details" aria-labelledby="project-title">
+              <div class="picture" data-shot="{{ showShot }}">
+                <span class="art {{ p.art }}" data-tile="{{ p.tile }}" role="img" aria-label="{{ p.alt }}"></span>
+                <button class="photo-button" type="button" onClick="{{ toggleShot }}" aria-expanded="{{ showShot }}" aria-controls="project-shot">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4M16 9a1.5 1.5 0 1 0 0 .01"/></svg>
+                  <span>Ver captura</span><span>Ver ilustración</span>
+                </button>
+                <div id="project-shot" class="shot-surface">
+                  <sc-if value="{{ showShot }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ p.screen }}" target="_blank" rel="noopener">
+                      <span>{{ p.shot }} ↗</span>
+                      <img src="{{ p.screen }}" loading="lazy" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.name }} · {{ p.shot }}">
+                    </a>
+                  </sc-if>
+                </div>
+              </div>
+              <div class="info">
+                <div class="overline">{{ p.type }}<i></i>{{ p.platform }}</div>
+                <h3 id="project-title">{{ p.name }}</h3>
+                <p class="intro-copy">{{ p.lead }}</p>
+                <div class="tools">
+                  <h4>Qué puedes hacer</h4>
+                  <ul>
+                    <sc-for list="{{ p.actions }}" as="action">
+                      <li>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+                        <span><strong>{{ action.verb }}</strong> {{ action.text }}</span>
+                      </li>
+                    </sc-for>
+                  </ul>
+                </div>
+                <p class="usage">{{ p.example }}</p>
+                <div class="actions">
+                  <a class="primary" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.cta }} ↗</a>
+                  <button class="more" type="button" onClick="{{ toggleDetails }}" aria-expanded="{{ showDetails }}" aria-controls="project-tech">Ficha técnica</button>
+                  <sc-if value="{{ p.showCode }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ p.code }}" target="_blank" rel="noopener">Código ↗</a>
+                  </sc-if>
+                </div>
+                <div class="details" id="project-tech" data-open="{{ showDetails }}">
+                  <h4>Uso y disponibilidad</h4>
+                  <p>{{ p.extra }}</p>
+                  <h4>Tecnologías</h4>
+                  <p>{{ p.stack }}</p>
+                  <sc-if value="{{ p.tutorial }}" hint-placeholder-val="{{ false }}">
+                    <a href="https://castellanosfelipe.github.io/Ritma/" target="_blank" rel="noopener">Ver tutoriales ↗</a>
+                  </sc-if>
+                  <sc-if value="{{ p.desktop }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ p.desktop }}" target="_blank" rel="noopener">Descargar para escritorio ↗</a>
+                  </sc-if>
+                  <button class="ficha-btn" type="button" onClick="{{ p.openCase }}">Ficha completa del proyecto</button>
+                </div>
+              </div>
+            </article>
+          </sc-if>
+        </sc-for>
       </div>
     </div>
   </section>
@@ -499,7 +449,7 @@
 
   <!-- ═══════ FICHAS DE PROYECTO (MODAL) ═══════ -->
   <sc-if value="{{ fichaOpen }}" hint-placeholder-val="{{ false }}">
-    <div data-screen-label="Ficha de proyecto" onClick="{{ closeFicha }}" style="position:fixed;inset:0;z-index:120;background:rgba(23,20,28,0.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:var(--modal-pad,28px);">
+    <div data-screen-label="Ficha de proyecto" role="dialog" aria-modal="true" aria-labelledby="project-title" onClick="{{ closeFicha }}" style="position:fixed;inset:0;z-index:120;background:rgba(23,20,28,0.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:var(--modal-pad,28px);">
       <sc-if value="{{ fichaAgile }}" hint-placeholder-val="{{ false }}">
         <div onClick="{{ stopProp }}" style="width:min(680px,100%);max-height:100%;background:#fdfdfc;border:1px solid #e5e2dc;border-radius:20px;box-shadow:0 40px 90px -24px rgba(23,20,28,0.5);display:flex;flex-direction:column;overflow:hidden;animation:panelIn 0.32s cubic-bezier(0.2,0.9,0.3,1) both;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
@@ -781,11 +731,11 @@
             <div class="ficha-h">El problema</div>
             <p>Un CV estático dice qué cargos tuviste, pero no muestra cómo piensas. Quien evalúa a un Product Manager necesita ver su método, sus decisiones y sus productos funcionando, y eso suele estar disperso entre LinkedIn, GitHub y documentos sueltos. Cada salto entre plataformas es fricción, y la fricción mata conversión.</p>
             <div class="ficha-h">La solución</div>
-            <p>Esta misma página: un funnel de una sola página con una sola conversión: que el visitante correcto escriba. Método de trabajo con entregables concretos, proyectos con ficha de caso de producto, ensayos que muestran criterio y un chat que responde las preguntas típicas de un reclutador sin esperar respuesta de nadie.</p>
+            <p>En esta página puedes conocer mi forma de trabajar, explorar los productos que he creado y leer cómo tomo decisiones. El chat responde preguntas sobre mi trayectoria y te muestra cómo contactarme.</p>
             <div class="ficha-h">Características</div>
             <ul>
               <li><strong>Chat asistente integrado</strong>: trayectoria, proyectos, skills, método y contacto con chips guiados y enrutado de preguntas libres, sin backend.</li>
-              <li><strong>Fichas de proyecto en modal</strong>: cada proyecto presentado como caso de producto (problema → solución → funcionalidades → stack → roadmap), tomado del README real de su repositorio.</li>
+              <li><strong>Catálogo interactivo</strong> con una ilustración, tres acciones y un ejemplo de uso por proyecto. Puedes ver una captura de la interfaz, consultar la ficha técnica y compartir un enlace directo.</li>
               <li><strong>Ensayos de producto</strong> con páginas propias sobre experimentación, Product-Market Fit e IA aplicada al día a día de un PM.</li>
               <li><strong>Diseño editorial</strong>: tipografía serif/mono, animaciones de entrada y cursor fluido.</li>
               <li><strong>Publicación automática</strong>: cada push a main despliega en GitHub Pages sin build step; de fricción detectada a mejora publicada en minutos.</li>
@@ -1001,7 +951,7 @@
 
   <!-- ═══════ CHAT FLOTANTE ═══════ -->
   <sc-if value="{{ showChatBtn }}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{ openChat }}" title="Pregúntame lo que quieras" style="position:fixed;right:26px;bottom:26px;z-index:100;width:60px;height:60px;border-radius:50%;background:#5b4bd6;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -10px rgba(91,75,214,0.55);" style-hover="background:#17141c;transform:scale(1.06);" style-active="transform:scale(0.95);">
+    <button class="chat-launcher" onClick="{{ openChat }}" title="Pregúntame lo que quieras" style="position:fixed;right:var(--chat-edge,26px);bottom:var(--chat-edge,26px);z-index:100;width:var(--chat-size,60px);height:var(--chat-size,60px);border-radius:50%;background:#5b4bd6;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -10px rgba(91,75,214,0.55);" style-hover="background:#17141c;transform:scale(1.06);" style-active="transform:scale(0.95);">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
     </button>
   </sc-if>
@@ -1040,87 +990,17 @@
                 <div style="background:#f1eff5;border-radius:16px 16px 16px 4px;padding:12px 15px;font-size:14px;line-height:1.58;color:#2b2733;max-width:88%;white-space:pre-line;">{{ msg.text }}</div>
 
                 <sc-if value="{{ msg.isProjects }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">AgileFlow</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">TypeScript</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Gestión ágil self-hosted para equipos de 5–25 personas: sprints, Kanban, Gantt, PERT y tablero ejecutivo con heatmap de carga. Next.js 15 + PostgreSQL, con LDAP y migración desde Jira.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://agileflow.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a><a href="https://github.com/castellanosfelipe/AgileFlow" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">FlowBoard · Jira Analytics</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">JavaScript</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">La capa de inteligencia que le faltaba a Jira: proxy local de solo lectura + dashboard con precisión de estimación, carga por persona y grafo PERT de cuellos de botella. Node stdlib, cero dependencias.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://flowboard.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a><a href="https://github.com/castellanosfelipe/flowboard-jira-analytics" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">BodyCalc</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Vue · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">4 calculadoras de salud encadenadas (IMC → grasa → calorías → macros) con fórmulas científicas citadas: OMS, US Navy, Mifflin-St Jeor, ISSN. Sin registro ni publicidad.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://bodycalc.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a><a href="https://github.com/castellanosfelipe/Body_Calc" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Pomodoro Llanero</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Escritorio</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Temporizador de escritorio 100% offline y sin telemetría que premia cada descanso con una de 22 especies del Llano. React + Tauri 2 (Rust), con estadísticas, rachas y modo bloqueo de pantalla.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;"><a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_aarch64.dmg" style="color:#5b4bd6;text-decoration:none;">macOS ↓</a><a href="https://github.com/castellanosfelipe/Pomodoro_llanero/releases/download/v0.3.0/Pomodoro.Llanero_0.3.0_x64-setup.exe" style="color:#5b4bd6;text-decoration:none;">Windows ↓</a><a href="https://pomodoro.felipepena.co" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Web ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Scripts para Excel</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Flujo de gestión documental: renombrado masivo de PDFs de resoluciones e inventario y limpieza de rutas en Excel con una CLI unificada de 6 subcomandos. Solo openpyxl y PyMuPDF.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://github.com/castellanosfelipe/Scritps-Manipulation-Excel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Alto Nivel</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">CSS · JS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Sitio conceptual de expediciones a los nevados de la Cordillera Central: dificultad, altitud y precio a la vista desde el primer segundo, diseñado para filtrar al visitante correcto. Sin frameworks.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://altonivel.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">En vivo ↗</a><a href="https://github.com/castellanosfelipe/Concept-Site-AltoNivel" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">StabilityMonitor</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Monitor offline 24/7 para Windows que centraliza FTP/SFTP/WebDAV y bases de datos: clasifica la causa de cada fallo, guarda historial e incidentes y genera reportes de estabilidad HTML/PDF. FastAPI + SQLite, portable y sin internet.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;"><a href="https://github.com/castellanosfelipe/StabilityMonitor/releases/download/v2.0.0/StabilityMonitor-v2.0.0-win64.zip" style="color:#5b4bd6;text-decoration:none;">Windows ↓</a><a href="https://github.com/castellanosfelipe/StabilityMonitor" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Portfolio</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">HTML · JS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Este mismo sitio: un funnel de una página con chat integrado, fichas de caso de producto y ensayos, desplegado en GitHub Pages sin build step. La demo la estás usando ahora mismo.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;"><a href="https://felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">En vivo ↗</a><a href="https://github.com/castellanosfelipe/Portfolio" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a></div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Consultoría B2B</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Astro · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Landing bilingüe de consultoría para operaciones B2B: diagnóstico, software interno e integraciones con IA. Astro + TypeScript, precios en moneda local y formulario de contacto con función serverless.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://consultoria.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">En vivo ↗</a>
-            <a href="https://github.com/castellanosfelipe/felipe-pena-landing" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">DrivePulse</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python · Windows</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Agente Windows offline que recupera unidades SMB tras reinicios o caídas del NAS. Instalador gráfico, diagnóstico por CLI y credenciales cifradas con DPAPI, con mapeos para el usuario y servicios como ABBYY.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/DrivePulse/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/DrivePulse" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">FORJA</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">React · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">PWA para entrenamiento de fuerza: plan semanal de 2 a 6 días, registro de series, progresión de cargas y evolución corporal. React + TypeScript y API Node, con passkeys, 195 ejercicios y cambios offline que se sincronizan al volver la red.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://forja.felipepena.co" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">En vivo ↗</a>
-            <a href="https://github.com/castellanosfelipe/Forja" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Recolecta</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">Python · FastAPI</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Automatiza la recepción de archivos desde FTP/FTPS, SFTP, WebDAV(S) y SMB. Panel local, agenda por conexión, cola persistente, validación de integridad e historial por archivo. Incluye notebooks Python programados; funciona sin internet hacia los orígenes accesibles.</p>
-                      <div style="display:flex;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
-            <a href="https://github.com/castellanosfelipe/Recolecta/releases/latest" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Windows ↓</a>
-            <a href="https://github.com/castellanosfelipe/Recolecta" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Código ↗</a>
-          </div>
-                    </div>
-                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Ritma</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">React · TS</span></div>
-                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Ritma te ayuda a seguir tus hábitos. Puedes sumar varias sesiones de lectura, contar paseos semanales y ver cuánto avanzaste aunque te falte parte de la meta. Prueba la demo sin registrarte.</p>
-                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;">
-                        <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a>
-                        <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Código ↗</a>
+                  <div class="chat-projects">
+                    <sc-for list="{{ chatProjects }}" as="item">
+                      <div>
+                        <button type="button" onClick="{{ item.select }}">{{ item.name }} →</button>
+                        <p>{{ item.lead }}</p>
+                        <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.cta }} ↗</a>
+                        <sc-if value="{{ item.showCode }}" hint-placeholder-val="{{ false }}">
+                          <a href="{{ item.code }}" target="_blank" rel="noopener">Código ↗</a>
+                        </sc-if>
                       </div>
-                    </div>
+                    </sc-for>
                   </div>
                 </sc-if>
 
@@ -1225,12 +1105,239 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Felipe Peña&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;felipe@felipepena.co&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;chatEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Funcional&quot;}}">
+const PROJECTS = [
+  {
+    id: "ritma", repo: "Ritma", site: "ritma",
+    art: "ritma", tile: 0, width: 1920, height: 1488,
+    name: "Ritma", short: "Sigue tus hábitos diarios",
+    type: "Hábitos", platform: "Web", cta: "Probar demo",
+    alt: "Una persona lee junto a una ventana frente al valle al atardecer.",
+    shot: "Metas y hábitos de hoy",
+    lead: "Descubre cuánto avanzas en cada hábito, incluso los días en que te quedas a mitad de camino.",
+    actions: [
+      { verb: "Fija una meta", text: "en minutos o repeticiones y elige si quieres cumplirla cada día o cada semana." },
+      { verb: "Suma varias sesiones", text: "con el cronómetro o registra lo que hiciste a mano." },
+      { verb: "Compara dos semanas", text: "y consulta qué días practicaste y cuánto tiempo dedicaste a cada hábito." }
+    ],
+    example: "Si leíste 18 minutos por la mañana y 12 por la noche, Ritma suma ambas sesiones y marca tu meta de media hora como cumplida.",
+    extra: "Prueba la demo sin registrarte. Con una cuenta puedes retomar tus hábitos en otro dispositivo y vincular los widgets de iPhone y Mac desde Xcode.",
+    stack: "React · TypeScript · Node.js · PostgreSQL · WidgetKit"
+  },
+  {
+    id: "agileflow", repo: "AgileFlow", site: "agileflow",
+    art: "work", tile: 0, width: 1280, height: 800,
+    name: "AgileFlow", short: "Organiza tareas y sprints",
+    type: "Gestión de proyectos", platform: "Web", cta: "Probar demo",
+    alt: "Un equipo planifica su siguiente sprint con un tablero de tareas.",
+    shot: "Planificación de un sprint",
+    lead: "Organiza el trabajo del equipo desde la primera tarea hasta la entrega y detecta a tiempo qué puede retrasarla.",
+    actions: [
+      { verb: "Prepara el sprint", text: "con las tareas más importantes y asigna un responsable a cada una." },
+      { verb: "Mueve las tareas", text: "por el tablero Kanban para que todos sepan qué falta, qué está en curso y qué terminó." },
+      { verb: "Revisa las dependencias", text: "en el cronograma y ajusta las fechas cuando se retrase una tarea." }
+    ],
+    example: "Antes de sumar otra tarea al sprint, comprueba quién tiene tiempo disponible y qué entregas dependen de esa persona.",
+    extra: "Puedes trasladar tu trabajo desde Jira e instalar AgileFlow en tu propia infraestructura. El tablero ejecutivo reúne los indicadores del sprint.",
+    stack: "TypeScript · Next.js · PostgreSQL"
+  },
+  {
+    id: "flowboard", repo: "flowboard-jira-analytics", site: "flowboard",
+    art: "work", tile: 1, width: 1400, height: 900,
+    name: "FlowBoard", short: "Detecta retrasos en Jira",
+    type: "Analítica de equipos", platform: "Web", cta: "Probar demo",
+    alt: "Un analista revisa el cronograma y la carga de trabajo de su equipo.",
+    shot: "Tiempos de ciclo y dependencias",
+    lead: "Descubre qué frena tu sprint a partir de los datos que tu equipo ya registra en Jira.",
+    actions: [
+      { verb: "Compara las horas", text: "estimadas con las que el equipo registró en cada tarea." },
+      { verb: "Localiza los bloqueos", text: "siguiendo las tareas que dependen unas de otras." },
+      { verb: "Agrupa el cronograma", text: "por persona o por épica y exporta los datos a CSV." }
+    ],
+    example: "Si una entrega se está alargando, revisa qué tarea superó la estimación y cuáles siguen esperando a que termine.",
+    extra: "FlowBoard consulta Jira en modo de solo lectura. Puedes analizar los tiempos de ciclo y la carga del equipo sin modificar las incidencias originales.",
+    stack: "JavaScript · Node.js · API de Jira"
+  },
+  {
+    id: "bodycalc", repo: "Body_Calc", site: "bodycalc",
+    art: "living", tile: 0, width: 1440, height: 900,
+    name: "BodyCalc", short: "Calcula calorías y macros",
+    type: "Nutrición", platform: "Web sin registro", cta: "Probar BodyCalc",
+    alt: "Un desayuno con fruta, una cinta métrica y un teléfono con la distribución de macronutrientes.",
+    shot: "Calculadoras de BodyCalc",
+    lead: "Calcula tu composición corporal y traduce tu meta de calorías en gramos de proteínas, carbohidratos y grasas.",
+    actions: [
+      { verb: "Ingresa tus medidas una vez", text: "para consultar tu índice de masa corporal y estimar tu porcentaje de grasa." },
+      { verb: "Estima tu gasto diario de energía", text: "según tu nivel de actividad." },
+      { verb: "Compara el reparto de nutrientes", text: "al cambiar tu objetivo de peso." }
+    ],
+    example: "Si pasas de mantener tu peso a ganar masa muscular, puedes ver cómo cambia tu meta diaria de calorías con las mismas medidas.",
+    extra: "Las cuatro calculadoras comparten los datos que ingresas y muestran las fórmulas y sus fuentes. Los resultados son estimaciones orientativas.",
+    stack: "Vue · TypeScript"
+  },
+  {
+    id: "pomodoro", repo: "Pomodoro_llanero", site: "pomodoro",
+    art: "living", tile: 3, width: 1080, height: 758,
+    name: "Pomodoro Llanero", short: "Alterna trabajo y descanso",
+    type: "Concentración", platform: "Web y escritorio", cta: "Abrir temporizador",
+    alt: "Una corocora roja junto a un temporizador con forma de tomate en un estero del Llano.",
+    shot: "Temporizador de una sesión de trabajo",
+    lead: "Reserva tiempo para una sola tarea y descubre una especie del Llano colombiano en cada descanso.",
+    actions: [
+      { verb: "Elige la tarea", text: "y ajusta la duración del trabajo y de las pausas." },
+      { verb: "Inicia el temporizador", text: "y deja que te avise cuándo descansar y cuándo volver a concentrarte." },
+      { verb: "Consulta tus estadísticas", text: "para saber cuántas sesiones completaste y cuánto tiempo dedicaste al trabajo." }
+    ],
+    example: "Puedes dedicar 25 minutos a escribir un informe y aprovechar la siguiente pausa para conocer una de las 22 especies del Llano.",
+    extra: "La versión de escritorio funciona sin conexión y guarda los datos en tu equipo. Puedes usarla en Windows o macOS.",
+    stack: "React · Tauri · Rust"
+  },
+  {
+    id: "excel", repo: "Scritps-Manipulation-Excel", site: "repo",
+    art: "work", tile: 2, width: 911, height: 738,
+    name: "Scripts para Excel", short: "Ordena archivos en Excel",
+    type: "Gestión documental", platform: "Línea de comandos", cta: "Ver los scripts",
+    alt: "Los archivos de una carpeta se convierten en filas de una hoja de cálculo.",
+    shot: "Ejemplo de inventario en Excel",
+    lead: "Convierte carpetas con cientos de documentos en un inventario de Excel que te permita localizar cada archivo.",
+    actions: [
+      { verb: "Renombra los PDF en lote", text: "a partir del número de resolución de cada documento." },
+      { verb: "Genera un inventario", text: "con los nombres y las rutas de los archivos de una carpeta." },
+      { verb: "Separa las rutas en columnas", text: "para ordenar los documentos por caja, carpeta y archivo." }
+    ],
+    example: "Al recibir una caja digitalizada, puedes obtener una fila por archivo y filtrar en Excel los documentos de una carpeta concreta.",
+    extra: "Los comandos se ejecutan desde una terminal con Python. En el repositorio encontrarás los requisitos y los ejemplos de uso para cada tarea.",
+    stack: "Python · openpyxl · PyMuPDF"
+  },
+  {
+    id: "alto-nivel", repo: "Concept-Site-AltoNivel", site: "altonivel",
+    art: "living", tile: 2, width: 2560, height: 2284,
+    name: "Alto Nivel", short: "Compara rutas de montaña",
+    type: "Expediciones", platform: "Sitio conceptual", cta: "Explorar rutas",
+    alt: "Dos montañistas recorren una cresta entre frailejones y nevados de los Andes.",
+    shot: "Rutas, dificultad y precios",
+    lead: "Encuentra una expedición de alta montaña en Colombia que se ajuste a tu experiencia, tu tiempo y tu presupuesto.",
+    actions: [
+      { verb: "Compara las rutas", text: "por dificultad, altitud y duración." },
+      { verb: "Consulta los precios", text: "para elegir una salida dentro de tu presupuesto." },
+      { verb: "Conoce a los guías", text: "y explora cómo sería solicitar una reserva." }
+    ],
+    example: "Si solo tienes un fin de semana, puedes empezar por las salidas más cortas y comparar el esfuerzo que exige cada una.",
+    extra: "Alto Nivel es una demostración de la experiencia de planificación de un viaje. El recorrido de reserva es ilustrativo.",
+    stack: "HTML · CSS · JavaScript"
+  },
+  {
+    id: "stabilitymonitor", repo: "StabilityMonitor", site: "releases",
+    art: "living", tile: 5, width: 1500, height: 961,
+    name: "StabilityMonitor", short: "Vigila tus servidores",
+    type: "Monitoreo", platform: "Windows", cta: "Ver descargas",
+    alt: "Un panel de disponibilidad registra una caída y la recuperación de un servidor.",
+    shot: "Estado de los servicios supervisados",
+    lead: "Entérate cuando un servidor o una base de datos deje de responder y mide cuánto dura cada interrupción.",
+    actions: [
+      { verb: "Configura comprobaciones", text: "de conexión para tus servidores de archivos y bases de datos." },
+      { verb: "Recibe alertas", text: "y revisa cuándo empezó el incidente, qué falló y cuándo volvió el servicio." },
+      { verb: "Genera informes por cliente", text: "con el historial de disponibilidad en PDF o HTML." }
+    ],
+    example: "Si un cliente reporta un corte de madrugada, puedes comprobar a qué hora ocurrió y cuánto tiempo estuvo caído el servicio.",
+    extra: "El monitor se ejecuta de forma local en Windows. Admite servicios FTP, SFTP y WebDAV, además de conexiones a bases de datos.",
+    stack: "Python · FastAPI · SQLite"
+  },
+  {
+    id: "portfolio", repo: "Portfolio", site: "repo",
+    art: "living", tile: 4, width: 2880, height: 1800,
+    name: "Portfolio", short: "Explora mis proyectos",
+    type: "Trayectoria", platform: "Web bilingüe", cta: "Ver código",
+    alt: "Un autor prepara un ensayo junto a su portátil con Bogotá al fondo.",
+    shot: "Portada del sitio de Felipe Peña",
+    lead: "Conoce cómo trabajo en producto a través de proyectos que puedes probar, ensayos y ejemplos de decisiones reales.",
+    actions: [
+      { verb: "Explora cada proyecto", text: "y encuentra la demo, las descargas o el código en su ficha." },
+      { verb: "Lee los ensayos", text: "sobre estrategia de producto, experimentación e inteligencia artificial." },
+      { verb: "Pregunta en el chat", text: "por mi experiencia, mi método o las formas de contactarme." }
+    ],
+    example: "Si estás evaluando mi perfil, puedes ver cómo resolví un problema, probar el resultado y consultar el código desde la misma página.",
+    extra: "El sitio reúne la portada en español e inglés, fichas de producto y ensayos. El chat responde a las preguntas habituales sobre mi trabajo.",
+    stack: "HTML · CSS · JavaScript · GitHub Pages"
+  },
+  {
+    id: "consultoria", repo: "felipe-pena-landing", site: "consultoria",
+    art: "work", tile: 3, width: 1440, height: 938,
+    name: "Consultoría B2B", short: "Evalúa qué automatizar",
+    type: "Operaciones", platform: "Web bilingüe", cta: "Ver servicios",
+    alt: "Una responsable de operaciones y un consultor revisan el flujo de una planta de producción.",
+    shot: "Servicios para empresas",
+    lead: "Evalúa si tu empresa necesita automatizar una tarea repetitiva, conectar sistemas o crear una herramienta interna.",
+    actions: [
+      { verb: "Identifica un proceso", text: "que hoy depende de correos, hojas de cálculo o datos copiados a mano." },
+      { verb: "Revisa las etapas", text: "del diagnóstico, su precio y los entregables que puedes esperar." },
+      { verb: "Describe tu necesidad", text: "en el formulario para consultar si el proyecto es viable." }
+    ],
+    example: "Si tu equipo copia pedidos entre dos sistemas, puedes revisar el servicio de integración y explicar qué datos necesita transferir.",
+    extra: "El sitio explica cómo se evalúa la viabilidad de un proyecto y cómo se acuerdan el alcance, los plazos y la entrega del código.",
+    stack: "Astro · TypeScript"
+  },
+  {
+    id: "drivepulse", repo: "DrivePulse", site: "releases",
+    art: "work", tile: 4, width: 1010, height: 505,
+    name: "DrivePulse", short: "Reconecta unidades de red",
+    type: "Conectividad", platform: "Windows", cta: "Ver descargas",
+    alt: "Un cable conecta un portátil con una carpeta compartida a un dispositivo de almacenamiento en red.",
+    shot: "Asistente de instalación de DrivePulse",
+    lead: "Mantén disponibles las carpetas compartidas en Windows después de un reinicio o un corte de red.",
+    actions: [
+      { verb: "Asigna una letra", text: "a cada carpeta compartida que necesitan tus usuarios o servicios." },
+      { verb: "Recupera las conexiones", text: "de forma automática cuando la red vuelva a estar disponible." },
+      { verb: "Consulta el diagnóstico", text: "para identificar qué unidad falló y revisar los intentos de reconexión." }
+    ],
+    example: "Si un escáner guarda archivos en una unidad de red, DrivePulse puede volver a conectarla al reiniciar el equipo.",
+    extra: "El agente local supervisa unidades SMB y protege las credenciales con las funciones de Windows. Requiere acceso autorizado a cada recurso de red.",
+    stack: "Python · Windows · SMB · DPAPI"
+  },
+  {
+    id: "forja", repo: "Forja", site: "forja",
+    art: "living", tile: 1, width: 1440, height: 960,
+    name: "FORJA", short: "Planifica tu entrenamiento",
+    type: "Entrenamiento", platform: "Web instalable", cta: "Abrir FORJA",
+    alt: "Una mujer entrena con una mancuerna en un gimnasio al amanecer.",
+    shot: "Guía de ejercicios y registro de series",
+    lead: "Crea una rutina de fuerza con el equipo que tienes y sigue tu progreso de una sesión a la siguiente.",
+    actions: [
+      { verb: "Planifica de dos a seis días", text: "de entrenamiento por semana según tu objetivo y experiencia." },
+      { verb: "Consulta la guía de cada ejercicio", text: "y registra el peso y las repeticiones de cada serie." },
+      { verb: "Revisa tu carga anterior", text: "y la sugerencia de progresión antes de empezar la siguiente sesión." }
+    ],
+    example: "La próxima vez que hagas sentadillas, puedes ver con qué peso terminaste la última serie y decidir si lo mantienes o lo subes.",
+    extra: "Puedes instalar FORJA desde un navegador compatible. Si pierdes la conexión, los cambios pendientes se sincronizan cuando vuelve la red.",
+    stack: "React · TypeScript · Node.js"
+  },
+  {
+    id: "recolecta", repo: "Recolecta", site: "releases",
+    art: "work", tile: 5, width: 1440, height: 1000,
+    name: "Recolecta", short: "Programa descargas",
+    type: "Transferencia de archivos", platform: "Windows", cta: "Ver descargas",
+    alt: "Los documentos de varios servidores llegan a una misma bandeja de entrada.",
+    shot: "Panel de recepción de archivos",
+    lead: "Recibe archivos de varios servidores en un solo lugar y comprueba cuáles llegaron completos.",
+    actions: [
+      { verb: "Programa cada origen", text: "con su propia hora de descarga y zona horaria." },
+      { verb: "Simula una transferencia", text: "para validar las rutas y revisar qué archivos se descargarían." },
+      { verb: "Verifica cada archivo", text: "por tamaño o huella digital y revisa los reintentos en el historial." }
+    ],
+    example: "Si tres proveedores envían documentos de madrugada, por la mañana puedes ver qué llegó, qué falló y qué sigue pendiente.",
+    extra: "El servicio se administra desde un panel local de Windows y conserva la estructura de carpetas del servidor de origen.",
+    stack: "Python · FastAPI · SQLite · SFTP · FTP · SMB · WebDAV"
+  }
+];
+
 class Component extends DCLogic {
-  state = { chatOpen: false, messages: [], input: "", ficha: null, menuOpen: false, langBanner: false };
+  state = {
+    chatOpen: false, messages: [], input: "", ficha: null, menuOpen: false, langBanner: false,
+    project: PROJECTS[0].id, showShot: false, showDetails: false
+  };
 
   ANSWERS = {
     me: "Empecé gestionando entregas de software. Hoy me obsesiona algo más difícil de mover: por qué un producto crece.\n\nActualmente soy responsable de la evolución del portafolio de producto IFindIT (Search, Chat, Data Catalog y Dashboards). Mi historia en tres actos:",
-    projects: "Aquí pruebo ideas de punta a punta, del problema al deploy. Trece proyectos, todo el código en GitHub. En la sección de proyectos cada tarjeta tiene su ficha completa con el detalle del README:",
+    projects: "Trece proyectos para explorar. Selecciona un nombre para ver qué puedes hacer, consultar una captura y leer la ficha técnica.",
     skills: "Mi caja de herramientas combina producto, datos y ejecución:",
     fun: "Fuera del embudo: construí Pomodoro Llanero, un temporizador local-first que premia cada descanso con una de 22 especies del Llano 🦜, y Alto Nivel, un sitio conceptual de expediciones a los nevados de la Cordillera Central.\n\nMi filosofía aplica igual fuera del trabajo: pequeños experimentos que se acumulan.",
     metodo: "Trabajo con un ciclo de cuatro pasos, repetido con disciplina:\n\n01 · Escuchar: la fricción real vive en las entrevistas con usuarios, los tickets de soporte y la pre-venta. De ahí sale un mapa de fricciones priorizado.\n\n02 · Medir: instrumentar el embudo y las cohortes antes de opinar. Un baseline claro y el cuello de botella señalado con datos.\n\n03 · Experimentar: hipótesis falsables con criterio de éxito definido antes de escribir código. La salida es una decisión honesta: escalar, iterar o descartar.\n\n04 · Componer: lo que gana se integra al producto y al playbook; lo que pierde deja un aprendizaje documentado.\n\nEl crecimiento no se hackea: se compone.",
@@ -1266,7 +1373,8 @@ class Component extends DCLogic {
   route(q) {
     const t = q.toLowerCase();
     if (/(metodo|método|proceso|como trabajas|cómo trabajas|enfoque|framework|experiment|ciclo)/.test(t)) return "metodo";
-    if (/(proyect|project|portfoli|repo|github|construi|app|drivepulse|forja|recolecta|ritma|consultor)/.test(t)) return "projects";
+    if (/(proyect|project|portfoli|repo|github|construi|app|consultor)/.test(t) ||
+        PROJECTS.some(p => t.includes(p.id) || t.includes(p.name.toLowerCase()))) return "projects";
     if (/(skill|habilidad|herramient|stack|sabes)/.test(t)) return "skills";
     if (/(contact|correo|email|mail|linkedin|hablemos|escrib)/.test(t)) return "contact";
     if (/(quien|quién|who|eres|sobre ti|trayectoria|historia|cv|resume|experiencia)/.test(t)) return "me";
@@ -1274,17 +1382,48 @@ class Component extends DCLogic {
     return "fallback";
   }
 
+  openCase(id) {
+    this.setState({ ficha: id });
+    requestAnimationFrame(() => document.querySelector('[role="dialog"] button')?.focus());
+  }
+
+  closeCase() {
+    this.setState({ ficha: null });
+    requestAnimationFrame(() => document.querySelector("#project-details .ficha-btn")?.focus({ preventScroll: true }));
+  }
+
+  selectProject(id, updateHash = true) {
+    if (updateHash) history.replaceState(history.state, "", "#" + id);
+    const fromChat = this.state.chatOpen;
+    this.setState({ project: id, showShot: false, showDetails: false, chatOpen: false });
+    requestAnimationFrame(() => {
+      const pick = document.getElementById(id);
+      const panel = document.getElementById("project-details");
+      if (!pick || !panel) return;
+      const stacked = getComputedStyle(panel.parentElement).display !== "grid";
+      const top = panel.getBoundingClientRect().top;
+      if (stacked || fromChat || top < 70 || top > innerHeight / 2) {
+        (stacked ? pick : panel).scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      if (fromChat) pick.focus({ preventScroll: true });
+    });
+  }
+
   componentDidMount() {
-    // El montaje reemplaza el HTML inicial y el navegador pierde el ancla de Ritma.
-    if (window.location.hash === "#ritma") {
-      document.fonts.ready.then(() => {
-        document.getElementById("ritma")?.scrollIntoView({ block: "center", behavior: "instant" });
-      });
-    }
+    // El montaje sustituye las anclas iniciales. Esperar las fuentes evita saltos.
+    this._anchor = () => {
+      const id = window.location.hash.slice(1);
+      if (PROJECTS.some(p => p.id === id)) this.selectProject(id, false);
+      else if (id === "proyectos") document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    };
+    document.fonts.ready.then(this._anchor);
+    window.addEventListener("hashchange", this._anchor);
     this._esc = (e) => {
       if (e.key !== "Escape") return;
-      if (this.state.ficha) this.setState({ ficha: null });
+      if (this.state.ficha) this.closeCase();
       else if (this.state.chatOpen) this.setState({ chatOpen: false });
+      else if (this.state.showShot) this.setState({ showShot: false });
+      else if (this.state.showDetails) this.setState({ showDetails: false });
     };
     window.addEventListener("keydown", this._esc);
     // Sugerencia pasiva de idioma: nunca redirige, solo ofrece.
@@ -1296,6 +1435,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    window.removeEventListener("hashchange", this._anchor);
     window.removeEventListener("keydown", this._esc);
     clearTimeout(this._t);
   }
@@ -1333,8 +1473,28 @@ class Component extends DCLogic {
       isContact: m.tool === "contact"
     }));
 
+    const projects = PROJECTS.map(p => {
+      const code = "https://github.com/castellanosfelipe/" + p.repo;
+      const url = p.site === "repo" ? code : p.site === "releases" ? code + "/releases/latest"
+        : "https://" + p.site + ".felipepena.co/" + (p.site === "consultoria" && document.documentElement.lang === "en" ? "en/" : "");
+      return {
+        ...p, code, url, showCode: url !== code, screen: "/projects/screens/" + p.id + ".webp",
+        tutorial: p.id === "ritma", desktop: p.id === "pomodoro" ? code + "/releases/latest" : null,
+        active: p.id === this.state.project,
+        select: () => this.selectProject(p.id),
+        openCase: () => this.openCase(p.id)
+      };
+    });
+
     return {
       name, firstName, initials, email, messages,
+      projects, projectCount: projects.length,
+      // El chat se desplaza al final del mensaje al recibir una respuesta.
+      chatProjects: [...projects.slice(1), projects[0]],
+      showShot: this.state.showShot,
+      showDetails: this.state.showDetails,
+      toggleShot: () => this.setState({ showShot: !this.state.showShot }),
+      toggleDetails: () => this.setState({ showDetails: !this.state.showDetails }),
       chatOpen: chatEnabled && this.state.chatOpen,
       showChatBtn: chatEnabled && !this.state.chatOpen,
       chatEmpty: this.state.messages.length === 0,
@@ -1369,33 +1529,20 @@ class Component extends DCLogic {
       },
       pointerFine: typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches,
       fichaOpen: this.state.ficha !== null,
-      fichaAgile: this.state.ficha === "agile",
-      fichaFlow: this.state.ficha === "flow",
-      fichaBody: this.state.ficha === "body",
-      fichaPomo: this.state.ficha === "pomo",
+      fichaAgile: this.state.ficha === "agileflow",
+      fichaFlow: this.state.ficha === "flowboard",
+      fichaBody: this.state.ficha === "bodycalc",
+      fichaPomo: this.state.ficha === "pomodoro",
       fichaExcel: this.state.ficha === "excel",
-      fichaAlto: this.state.ficha === "alto",
-      fichaStab: this.state.ficha === "stab",
+      fichaAlto: this.state.ficha === "alto-nivel",
+      fichaStab: this.state.ficha === "stabilitymonitor",
       fichaPortfolio: this.state.ficha === "portfolio",
       fichaConsultoria: this.state.ficha === "consultoria",
-      fichaDrive: this.state.ficha === "drive",
+      fichaDrive: this.state.ficha === "drivepulse",
       fichaForja: this.state.ficha === "forja",
       fichaRecolecta: this.state.ficha === "recolecta",
       fichaRitma: this.state.ficha === "ritma",
-      openFichaAgile: () => this.setState({ ficha: "agile" }),
-      openFichaFlow: () => this.setState({ ficha: "flow" }),
-      openFichaBody: () => this.setState({ ficha: "body" }),
-      openFichaPomo: () => this.setState({ ficha: "pomo" }),
-      openFichaExcel: () => this.setState({ ficha: "excel" }),
-      openFichaAlto: () => this.setState({ ficha: "alto" }),
-      openFichaStab: () => this.setState({ ficha: "stab" }),
-      openFichaPortfolio: () => this.setState({ ficha: "portfolio" }),
-      openFichaConsultoria: () => this.setState({ ficha: "consultoria" }),
-      openFichaDrive: () => this.setState({ ficha: "drive" }),
-      openFichaForja: () => this.setState({ ficha: "forja" }),
-      openFichaRecolecta: () => this.setState({ ficha: "recolecta" }),
-      openFichaRitma: () => this.setState({ ficha: "ritma" }),
-      closeFicha: () => this.setState({ ficha: null }),
+      closeFicha: () => this.closeCase(),
       stopProp: (e) => e.stopPropagation(),
       askMe: () => this.ask("me", "¿Quién eres? Cuéntame más sobre ti."),
       askProjects: () => this.ask("projects", "¿Cuáles son tus proyectos?"),

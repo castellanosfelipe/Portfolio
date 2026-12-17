@@ -64,7 +64,7 @@ El sitio está publicado y funcionando en `felipepena.co` (GitHub Pages + domini
 
 <div align="center">
   <img src="docs/media/demo-ficha-proyecto.gif" alt="Recorrido desde la portada hasta abrir la ficha completa de un proyecto en modal" width="800"/>
-  <p><em>Flujo principal: del hero a la ficha de caso de producto, con problema, solución, funcionalidades y stack sin salir de la página.</em></p>
+  <p><em>El recorrido muestra cómo seleccionar AgileFlow, ver una captura y abrir la ficha completa.</em></p>
 </div>
 
 <div align="center">
@@ -82,10 +82,10 @@ El sitio está publicado y funcionando en `felipepena.co` (GitHub Pages + domini
 | 📱 **Responsive de 320px a 1440px** | Custom properties con media queries y nav móvil propio (hamburguesa + hoja de anclas): el recruiter que abre el link desde LinkedIn en el teléfono ve el mismo funnel, no una versión rota |
 | 🌐 **Bilingüe ES / EN** | Portada completa en inglés en `/en/` con URLs reales e indexables, toggle que conserva la sección actual y banner discreto según el idioma del navegador (nunca redirección automática) |
 | 💬 **Chat asistente integrado** | Responde trayectoria, proyectos, skills, método y contacto con chips guiados y enrutado de preguntas libres. Convierte curiosidad en información sin backend ni esperas |
-| 🗂️ **Fichas de proyecto en modal** | Trece proyectos presentados como casos de producto (problema → solución → funcionalidades → stack), basados en los README y el código de cada repositorio. Evidencia, no adjetivos |
+| 🗂️ **[Catálogo interactivo](https://felipepena.co/#proyectos)** | Explora 13 proyectos con una ilustración, tres acciones y un ejemplo por producto. Abre una captura, consulta las tecnologías o comparte un enlace directo a cada proyecto |
 | ✍️ **Ensayos de producto** | Cuatro ensayos sobre experimentación, PMF e IA con páginas propias, fecha y autoría visibles: retención para el lector que quiere profundidad |
 | 🔍 **SEO e indexabilidad para IA** | Metadatos completos (title, description, Open Graph, Twitter cards, canonical, hreflang), JSON-LD (Person, ProfilePage, Article), `robots.txt` con crawlers de IA permitidos, `sitemap.xml` y `llms.txt`: el sitio existe para Google y para los asistentes de IA |
-| ⚡ **Carga ligera** | Primera visita móvil de ~0.9 MB: memoji en WebP de 18 KB con `fetchpriority` en el LCP, efecto WebGL solo en dispositivos con cursor |
+| ⚡ **Carga de imágenes** | Las miniaturas y las portadas comparten tres archivos AVIF de 366 KB en total. Las capturas WebP se solicitan al pulsar «Ver captura» |
 | 🎨 **Diseño editorial** | Tipografía serif/mono, animaciones de entrada y cursor fluido: la primera impresión también comunica estándar de calidad |
 | 🚀 **Publicación automática** | Cada push a `main` despliega en GitHub Pages sin build step; tiempo de fricción detectada a mejora publicada: minutos |
 
@@ -99,7 +99,12 @@ El sitio está publicado y funcionando en `felipepena.co` (GitHub Pages + domini
   <p><em>El primer pantallazo responde quién soy, qué hago y qué creo, y ofrece dos rutas: conocerme o preguntarle al chat.</em></p>
 </div>
 
-### Ficha de proyecto: evidencia en formato caso de producto
+### Catálogo y ficha de proyecto
+<div align="center">
+  <img src="docs/screenshots/proyectos.png" alt="Catálogo con los trece proyectos y el detalle de Ritma" width="800"/>
+  <p><em>Elige un proyecto para ver qué puedes hacer con él. En móvil, el detalle aparece debajo del proyecto seleccionado.</em></p>
+</div>
+
 <div align="center">
   <img src="docs/screenshots/ficha-modal.png" alt="Modal con la ficha completa del proyecto AgileFlow: problema, solución, funcionalidades y stack" width="800"/>
   <p><em>Cada proyecto se defiende solo: problema, solución, funcionalidades y stack, con demo y código a un clic.</em></p>
@@ -205,30 +210,29 @@ Checklist SEO del ensayo nuevo (todo está en el `<head>` de cualquier ensayo ex
 
 ### Añadir un proyecto con su ficha
 
-1. Duplicar una tarjeta en la sección `<!-- PROYECTOS -->` de `index.html`.
-2. Duplicar su panel en `<!-- FICHAS DE PROYECTO (MODAL) -->`.
-3. Registrar el par botón/panel en `renderVals()` (`openFichaX` y `fichaX`).
-4. Añadir el proyecto a las tarjetas del chat y actualizar el total en la respuesta `projects`.
-5. Añadir las traducciones al diccionario `scripts/strings_en.json` y regenerar `/en/` (si no, el contenido nuevo saldría en español en la versión en inglés).
-6. Actualizar el catálogo de este README y `llms.txt`.
+1. Añadir una entrada a `PROJECTS` en `index.html`. El `id` identifica el proyecto en su enlace directo, por ejemplo [#ritma](https://felipepena.co/#ritma). La lista y el chat usan los mismos datos.
+2. Agregar una ilustración a `projects/covers/` y su regla en `projects/catalog.css`. Guardar la captura en `projects/screens/<id>.webp` e indicar sus dimensiones en `width` y `height`.
+3. Crear el panel en `<!-- FICHAS DE PROYECTO (MODAL) -->` y vincular su condición en `renderVals()` al mismo `id`.
+4. Actualizar la respuesta de proyectos del chat, las traducciones en `scripts/strings_en.json` y regenerar `/en/` con `python3 scripts/build_en.py`.
+5. Revisar el enlace directo, la captura y la ficha en ambos idiomas. Actualizar la tabla y `llms.txt`.
 
 ### Catálogo de proyectos
 
 | Proyecto | Repositorio |
 |----------|-------------|
-| AgileFlow | [AgileFlow](https://github.com/castellanosfelipe/AgileFlow) |
-| FlowBoard · Jira Analytics | [flowboard-jira-analytics](https://github.com/castellanosfelipe/flowboard-jira-analytics) |
-| BodyCalc | [Body_Calc](https://github.com/castellanosfelipe/Body_Calc) |
-| Pomodoro Llanero | [Pomodoro_llanero](https://github.com/castellanosfelipe/Pomodoro_llanero) |
-| Scripts para Excel | [Scritps-Manipulation-Excel](https://github.com/castellanosfelipe/Scritps-Manipulation-Excel) |
-| Alto Nivel | [Concept-Site-AltoNivel](https://github.com/castellanosfelipe/Concept-Site-AltoNivel) |
-| StabilityMonitor | [StabilityMonitor](https://github.com/castellanosfelipe/StabilityMonitor) |
-| Portfolio | [Portfolio](https://github.com/castellanosfelipe/Portfolio) |
-| Consultoría B2B | [felipe-pena-landing](https://github.com/castellanosfelipe/felipe-pena-landing) |
-| DrivePulse | [DrivePulse](https://github.com/castellanosfelipe/DrivePulse) |
-| FORJA | [Forja](https://github.com/castellanosfelipe/Forja) |
-| Recolecta | [Recolecta](https://github.com/castellanosfelipe/Recolecta) |
-| Ritma | [Ritma](https://github.com/castellanosfelipe/Ritma) |
+| [AgileFlow](https://felipepena.co/#agileflow) | [AgileFlow](https://github.com/castellanosfelipe/AgileFlow) |
+| [FlowBoard · Jira Analytics](https://felipepena.co/#flowboard) | [flowboard-jira-analytics](https://github.com/castellanosfelipe/flowboard-jira-analytics) |
+| [BodyCalc](https://felipepena.co/#bodycalc) | [Body_Calc](https://github.com/castellanosfelipe/Body_Calc) |
+| [Pomodoro Llanero](https://felipepena.co/#pomodoro) | [Pomodoro_llanero](https://github.com/castellanosfelipe/Pomodoro_llanero) |
+| [Scripts para Excel](https://felipepena.co/#excel) | [Scritps-Manipulation-Excel](https://github.com/castellanosfelipe/Scritps-Manipulation-Excel) |
+| [Alto Nivel](https://felipepena.co/#alto-nivel) | [Concept-Site-AltoNivel](https://github.com/castellanosfelipe/Concept-Site-AltoNivel) |
+| [StabilityMonitor](https://felipepena.co/#stabilitymonitor) | [StabilityMonitor](https://github.com/castellanosfelipe/StabilityMonitor) |
+| [Portfolio](https://felipepena.co/#portfolio) | [Portfolio](https://github.com/castellanosfelipe/Portfolio) |
+| [Consultoría B2B](https://felipepena.co/#consultoria) | [felipe-pena-landing](https://github.com/castellanosfelipe/felipe-pena-landing) |
+| [DrivePulse](https://felipepena.co/#drivepulse) | [DrivePulse](https://github.com/castellanosfelipe/DrivePulse) |
+| [FORJA](https://felipepena.co/#forja) | [Forja](https://github.com/castellanosfelipe/Forja) |
+| [Recolecta](https://felipepena.co/#recolecta) | [Recolecta](https://github.com/castellanosfelipe/Recolecta) |
+| [Ritma](https://felipepena.co/#ritma) | [Ritma](https://github.com/castellanosfelipe/Ritma) |
 
 ### Actualizar la versión en inglés
 
@@ -276,7 +280,7 @@ Sitio 100% estático, sin build step, sin bundler y sin dependencias de npm.
 | Efectos | `fluid-cursor.js`, importado solo con `pointer: fine` | Simulación de fluido que sigue al cursor en la portada; en táctil ni se carga |
 | Contenido | `ensayos/*.html` | Páginas independientes por ensayo, con fecha y autoría visibles, encadenadas entre sí con un botón "Siguiente ensayo" y con enlace de vuelta a la portada en la barra superior |
 | SEO / IA | Metas OG y Twitter, canonical, JSON-LD (`Person`, `ProfilePage`, `Article`), `robots.txt` (crawlers de IA permitidos), `sitemap.xml`, `llms.txt`, favicon, `og-image.png` 1200×630 y `404.html` | Visibilidad en buscadores y citabilidad por asistentes de IA; todo el contenido clave es legible en el HTML crudo, sin ejecutar JavaScript |
-| Performance | Memoji en WebP (844 KB → 18 KB) con `fetchpriority="high"` en el LCP | Primera visita móvil de ~0.9 MB (antes 1.78 MB) |
+| Performance | Portadas en AVIF, capturas y memoji en WebP | Cada visita descarga únicamente las capturas que solicita |
 | Documentación | `scripts/capture.py`: Playwright + Pillow | Screenshots y GIFs de este README, regenerables con un comando |
 | Hosting | GitHub Pages + dominio propio (`felipepena.co` vía CNAME) + `.nojekyll` | Deploy automático en cada push a `main`, sirviendo los archivos tal cual |
 
@@ -287,6 +291,7 @@ Sitio 100% estático, sin build step, sin bundler y sin dependencias de npm.
 ├── index.html               # Portada en español (fuente canónica del copy)
 ├── en/index.html            # Portada en inglés (generada: no editar a mano)
 ├── ensayos/                 # 4 ensayos con páginas propias + runtime
+├── projects/                # Estilos del catálogo, portadas AVIF y capturas WebP
 ├── scripts/
 │   ├── build_en.py          # Regenera /en/ desde index.html + diccionario
 │   ├── strings_en.json      # Diccionario ES → EN (pares exactos)
@@ -305,7 +310,7 @@ Sitio 100% estático, sin build step, sin bundler y sin dependencias de npm.
 
 ### ✅ Completado
 - [x] Portada de marca personal: hero, sobre mí con foto, método en 4 pasos y trayectoria con logros
-- [x] Trece proyectos con ficha de caso de producto en modal, basada en los README y el código de cada repo
+- [x] Catálogo y fichas de los trece proyectos en español e inglés, con capturas y enlaces directos
 - [x] Chat asistente con chips guiados y enrutamiento de preguntas libres
 - [x] Cuatro ensayos con páginas propias, URLs limpias, fecha y autoría visibles, y navegación encadenada ("Siguiente ensayo")
 - [x] Responsive completo de 320px a 1440px con nav móvil propio, sin tocar el diseño desktop
@@ -313,13 +318,13 @@ Sitio 100% estático, sin build step, sin bundler y sin dependencias de npm.
 - [x] SEO completo: title, metas, Open Graph, Twitter cards, canonical y JSON-LD en todas las páginas
 - [x] Indexabilidad para IA: `robots.txt` con crawlers de IA permitidos, `sitemap.xml` y `llms.txt`
 - [x] Favicon propio y tarjeta social 1200×630 al compartir el enlace
-- [x] Performance: memoji en WebP (−98%) y primera carga móvil a la mitad
+- [x] Imágenes de proyecto optimizadas y capturas bajo demanda
 - [x] Dominio propio `felipepena.co` y despliegue automático en GitHub Pages
 - [x] Capturas y GIFs de demo generados con Playwright, regenerables con `scripts/capture.py`
 
 ### 🔮 Próximamente
 - [ ] Instrumentar analítica de producto (la sección de métricas pide datos, no intuiciones)
-- [ ] Fichas de proyecto y chat en inglés (hoy la portada EN enlaza los ensayos en español)
+- [ ] Traducir las demás respuestas del chat al inglés
 - [ ] Ensayos traducidos al inglés, según demanda de la audiencia
 - [ ] Monitoreo de Core Web Vitals tras cada deploy
 
