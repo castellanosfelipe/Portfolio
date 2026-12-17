@@ -41,7 +41,7 @@ Un CV estático dice qué cargos tuviste, pero no muestra **cómo piensas**. Qui
 
 ### La solución
 
-Un funnel de una sola página con una sola conversión: **que el visitante correcto escriba**. El recorrido reduce fricción en cada paso: método de trabajo con entregables concretos, doce proyectos con ficha de caso de producto, código y acceso a demos o descargas según el proyecto, cuatro ensayos que muestran criterio, y un chat integrado que responde las preguntas típicas de un reclutador sin esperar respuesta de nadie.
+Un funnel de una sola página con una sola conversión: **que el visitante correcto escriba**. El recorrido reduce fricción en cada paso: método de trabajo con entregables concretos, trece proyectos con ficha de caso de producto, código y acceso a demos o descargas según el proyecto, cuatro ensayos que muestran criterio, y un chat integrado que responde las preguntas típicas de un reclutador sin esperar respuesta de nadie.
 
 Y como el visitante más frecuente llega desde el móvil (el link se comparte por LinkedIn y WhatsApp), el funnel completo funciona igual de bien a 320px que a 1440px, en español o en inglés, y con una tarjeta social que se defiende sola al compartir el enlace.
 
@@ -82,7 +82,7 @@ El sitio está publicado y funcionando en `felipepena.co` (GitHub Pages + domini
 | 📱 **Responsive de 320px a 1440px** | Custom properties con media queries y nav móvil propio (hamburguesa + hoja de anclas): el recruiter que abre el link desde LinkedIn en el teléfono ve el mismo funnel, no una versión rota |
 | 🌐 **Bilingüe ES / EN** | Portada completa en inglés en `/en/` con URLs reales e indexables, toggle que conserva la sección actual y banner discreto según el idioma del navegador (nunca redirección automática) |
 | 💬 **Chat asistente integrado** | Responde trayectoria, proyectos, skills, método y contacto con chips guiados y enrutado de preguntas libres. Convierte curiosidad en información sin backend ni esperas |
-| 🗂️ **Fichas de proyecto en modal** | Doce proyectos presentados como casos de producto (problema → solución → funcionalidades → stack), basados en los README y el código de cada repositorio. Evidencia, no adjetivos |
+| 🗂️ **Fichas de proyecto en modal** | Trece proyectos presentados como casos de producto (problema → solución → funcionalidades → stack), basados en los README y el código de cada repositorio. Evidencia, no adjetivos |
 | ✍️ **Ensayos de producto** | Cuatro ensayos sobre experimentación, PMF e IA con páginas propias, fecha y autoría visibles: retención para el lector que quiere profundidad |
 | 🔍 **SEO e indexabilidad para IA** | Metadatos completos (title, description, Open Graph, Twitter cards, canonical, hreflang), JSON-LD (Person, ProfilePage, Article), `robots.txt` con crawlers de IA permitidos, `sitemap.xml` y `llms.txt`: el sitio existe para Google y para los asistentes de IA |
 | ⚡ **Carga ligera** | Primera visita móvil de ~0.9 MB: memoji en WebP de 18 KB con `fetchpriority` en el LCP, efecto WebGL solo en dispositivos con cursor |
@@ -228,6 +228,7 @@ Checklist SEO del ensayo nuevo (todo está en el `<head>` de cualquier ensayo ex
 | DrivePulse | [DrivePulse](https://github.com/castellanosfelipe/DrivePulse) |
 | FORJA | [Forja](https://github.com/castellanosfelipe/Forja) |
 | Recolecta | [Recolecta](https://github.com/castellanosfelipe/Recolecta) |
+| Ritma | [Ritma](https://github.com/castellanosfelipe/Ritma) |
 
 ### Actualizar la versión en inglés
 
@@ -304,7 +305,7 @@ Sitio 100% estático, sin build step, sin bundler y sin dependencias de npm.
 
 ### ✅ Completado
 - [x] Portada de marca personal: hero, sobre mí con foto, método en 4 pasos y trayectoria con logros
-- [x] Doce proyectos con ficha de caso de producto en modal, basada en los README y el código de cada repo
+- [x] Trece proyectos con ficha de caso de producto en modal, basada en los README y el código de cada repo
 - [x] Chat asistente con chips guiados y enrutamiento de preguntas libres
 - [x] Cuatro ensayos con páginas propias, URLs limpias, fecha y autoría visibles, y navegación encadenada ("Siguiente ensayo")
 - [x] Responsive completo de 320px a 1440px con nav móvil propio, sin tocar el diseño desktop

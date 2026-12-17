@@ -18,7 +18,7 @@ botella) → Experimentar → Componer (mejoras que se acumulan).
 ## Secciones principales
 
 - [Portada](https://felipepena.co/): hero, sobre mí, método, trayectoria, proyectos y contacto
-- [Proyectos](https://felipepena.co/#proyectos): 12 proyectos personales con ficha de caso de producto (AgileFlow, FlowBoard, BodyCalc, Pomodoro Llanero, Scripts para Excel, Alto Nivel, StabilityMonitor, este portfolio, Consultoría B2B, DrivePulse, FORJA, Recolecta)
+- [Proyectos](https://felipepena.co/#proyectos): 13 proyectos personales con ficha de caso de producto (AgileFlow, FlowBoard, BodyCalc, Pomodoro Llanero, Scripts para Excel, Alto Nivel, StabilityMonitor, este portfolio, Consultoría B2B, DrivePulse, FORJA, Recolecta, Ritma)
 - [Contacto](https://felipepena.co/#contacto): mail felipe@felipepena.co, LinkedIn y GitHub
 
 ## Ensayos (en español)

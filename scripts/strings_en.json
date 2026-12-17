@@ -131,7 +131,8 @@
   "proyectos_nuevos": [
     ["Unidades SMB disponibles en Windows: detección de fallos, reconexión automática y credenciales protegidas, sin internet.","Keep Windows SMB drives available: failure detection, automatic reconnection and protected credentials, without internet."],
     ["Planifica tu rutina de fuerza, registra cada serie y sigue tu progreso en una PWA con entrenamiento guiado y sincronización.","Plan strength workouts, log every set and track your progress in a PWA with guided training and synchronization."],
-    ["Recepción de archivos para Windows: agenda por conexión, transferencias SFTP/FTP/SMB/WebDAV e integridad verificable desde un panel local.","Windows file intake: per-connection scheduling, SFTP/FTP/SMB/WebDAV transfers and verifiable integrity from a local dashboard."]
+    ["Recepción de archivos para Windows: agenda por conexión, transferencias SFTP/FTP/SMB/WebDAV e integridad verificable desde un panel local.","Windows file intake: per-connection scheduling, SFTP/FTP/SMB/WebDAV transfers and verifiable integrity from a local dashboard."],
+    ["Sigue tus hábitos con metas diarias o semanales. Registra minutos o repeticiones y compara tu progreso semana a semana.","Track your habits with daily or weekly goals. Log minutes or repetitions and compare your progress from week to week."]
   ],
   "fichas_proyectos_nuevos": [
     ["<div class=\"ficha-h\" data-project-section=\"problem\">El problema</div>","<div class=\"ficha-h\" data-project-section=\"problem\">The problem</div>"],
@@ -164,7 +165,17 @@
     ["<strong>Trazabilidad por archivo</strong> con progreso, historial, exportaciones CSV y logs JSONL.","<strong>Per-file traceability</strong> with progress, history, CSV exports and JSONL logs."],
     ["<strong>Notebooks Python</strong> ejecutables y programables desde el dashboard, con resultados persistentes.","<strong>Python notebooks</strong> that run and follow schedules from the dashboard, with persistent results."],
     ["Versión 0.3.0 publicada con instalador y ZIP offline. La aceptación en una VM limpia tras reinicio y la certificación SMB siguen como hitos pendientes.","Version 0.3.0 is published with an offline installer and ZIP. Post-restart acceptance in a clean VM and SMB certification remain pending milestones."],
-    ["Instala en Windows 10/11 x64 y abre el dashboard local. Configura y valida un origen antes de programar su recepción.","Install on Windows 10/11 x64 and open the local dashboard. Configure and validate a source before scheduling file intake."]
+    ["Instala en Windows 10/11 x64 y abre el dashboard local. Configura y valida un origen antes de programar su recepción.","Install on Windows 10/11 x64 and open the local dashboard. Configure and validate a source before scheduling file intake."],
+    ["Hoy leíste 18 de los 30 minutos que te propusiste. Si la casilla de lectura queda sin marcar, ¿cómo ves ese avance al revisar tu semana?","You read for 18 of the 30 minutes you planned today. If the box next to Reading stays unchecked, how will you see that progress when you look back at your week?"],
+    ["Ritma suma cada sesión y te muestra cuánto te falta. Si cambias de meta, los días anteriores conservan el objetivo que tenías entonces.","Ritma adds up your sessions and shows you how much you have left. If you change a goal, past days still reflect the target you had at the time."],
+    ["<strong>Metas diarias o semanales</strong> para medir tiempo o contar acciones, como salir a caminar tres veces por semana.","<strong>Daily or weekly goals</strong> to track time or count activities, like taking three walks a week."],
+    ["<strong>Cronómetro y registro manual</strong> con notas para retomar donde te quedaste.","<strong>Timer and manual entries</strong> with notes to help you pick up where you left off."],
+    ["<strong>Rachas</strong> que se mantienen durante las pausas y los descansos programados.","<strong>Streaks</strong> that stay intact when you pause a habit or take a scheduled day off."],
+    ["<strong>Estadísticas</strong> que incluyen los avances parciales y comparan períodos de igual duración.","<strong>Statistics</strong> that include partial progress and compare periods of equal length."],
+    ["<strong>Widgets para iPhone y Mac</strong> con las metas de hoy y el progreso de los últimos siete días.","<strong>iPhone and Mac widgets</strong> showing today’s goals and your progress over the past seven days."],
+    ["La aplicación web está disponible con una demo sin registro. Los widgets opcionales se instalan desde Xcode.","The web app is live. You can try the demo without signing up and install the optional widgets through Xcode."],
+    ["Abre la demo y pulsa ▶ en <strong>Lectura</strong>. Elige <strong>Manual</strong>, añade 12 minutos y pulsa <strong>Guardar registro</strong>. Verás cómo completas los 30 minutos del día.","Open the demo and tap ▶ next to <strong>Lectura</strong> (Reading). Choose <strong>Manual</strong>, enter 12 minutes and tap <strong>Guardar registro</strong> (Save entry) to reach the 30-minute goal."],
+    ["Tutoriales ↗","Tutorials (ES) ↗"]
   ],
   "ensayos": [
     ["letter-spacing:0.2em;text-transform:uppercase;color:#9b95a6;margin:0;font-weight:400;\">Ensayos</h2>", "letter-spacing:0.2em;text-transform:uppercase;color:#9b95a6;margin:0;font-weight:400;\">Essays</h2>"],
@@ -182,6 +193,7 @@
     [">El crecimiento se compone.</span>", ">Growth compounds.</span>"]
   ],
   "chat": [
+    ["Ritma te ayuda a seguir tus hábitos. Puedes sumar varias sesiones de lectura, contar paseos semanales y ver cuánto avanzaste aunque te falte parte de la meta. Prueba la demo sin registrarte.","Ritma helps you track your habits. Add up reading sessions, count weekly walks and see your progress even on days when you fall short of your goal. Try the demo without signing up."],
     ["¿Qué quieres saber?", "What do you want to know?"],
     ["Pregúntame por mi trayectoria, mis proyectos, mis skills o mi método de trabajo.",
      "Ask me about my track record, my projects, my skills or how I work. Answers arrive in Spanish for now."],

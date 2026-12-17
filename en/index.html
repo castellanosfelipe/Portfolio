@@ -99,6 +99,7 @@
     .nav-sheet a{font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:300;color:#17141c;text-decoration:none;padding:13px 4px;border-bottom:1px solid #e9e6e0;display:flex;justify-content:space-between;align-items:center;}
     .nav-sheet a .num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;letter-spacing:0.14em;}
     .nav-sheet a.sheet-cta{margin-top:18px;border:none;background:#17141c;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px;justify-content:center;}
+    .proyectos-grid{display:grid;grid-template-columns:var(--cols-3,1fr);gap:16px;margin-top:42px;}
     /* ===== Responsive (estrategia C: vars con fallback = desktop actual) ===== */
     @media (max-width:767px){
       :root{
@@ -121,6 +122,13 @@
     }
     @media (min-width:768px) and (max-width:1023px){
       :root{ --cols-metodo:1fr 1fr; --cols-3:1fr 1fr; }
+      .proyectos-grid > :last-child:nth-child(odd){grid-column:1/-1;}
+    }
+    @media (min-width:1024px){
+      .proyectos-grid{grid-template-columns:repeat(6,1fr);}
+      .proyectos-grid > div{grid-column:span 2;}
+      /* Si sobra una tarjeta, distribuye las últimas cuatro en dos filas de dos. */
+      .proyectos-grid:has(> :last-child:nth-child(3n+1)) > :nth-last-child(-n+4){grid-column:span 3;}
     }
   </style>
 </helmet>
@@ -298,7 +306,7 @@
         </div>
         <a href="https://github.com/castellanosfelipe" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#5b4bd6;text-decoration:none;" style-hover="color:#17141c;">github.com/castellanosfelipe ↗</a>
       </div>
-      <div style="display:grid;grid-template-columns:var(--cols-3,1fr 1fr 1fr);gap:16px;margin-top:42px;">
+      <div class="proyectos-grid">
         <div style="background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
           <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">AgileFlow</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">TypeScript</span></div>
           <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Full agile management: sprints, Kanban, Gantt, PERT and an executive board, with Jira migration.</p>
@@ -406,6 +414,15 @@
             <a href="https://github.com/castellanosfelipe/Recolecta" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
           </div>
           <button class="ficha-btn" onClick="{{ openFichaRecolecta }}">Full project case file</button>
+        </div>
+        <div id="ritma" style="scroll-margin-top:96px;background:#fff;border:1px solid #e6e3de;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;" style-hover="border-color:#b9b1e4;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="font-family:'Newsreader',serif;font-size:22px;margin:0;font-weight:400;">Ritma</h3><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">React · TS</span></div>
+          <p style="margin:0;font-size:13.5px;line-height:1.58;color:#6c6776;flex:1;">Track your habits with daily or weekly goals. Log minutes or repetitions and compare your progress from week to week.</p>
+          <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
+            <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
+            <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
+          </div>
+          <button class="ficha-btn" onClick="{{ openFichaRitma }}">Full project case file</button>
         </div>
       </div>
     </div>
@@ -939,6 +956,46 @@
           </div>
         </div>
       </sc-if>
+      <sc-if value="{{ fichaRitma }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ stopProp }}" style="width:min(680px,100%);max-height:100%;background:#fdfdfc;border:1px solid #e5e2dc;border-radius:20px;box-shadow:0 40px 90px -24px rgba(23,20,28,0.5);display:flex;flex-direction:column;overflow:hidden;animation:panelIn 0.32s cubic-bezier(0.2,0.9,0.3,1) both;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #eceae5;background:#f6f5f3;flex:none;">
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+              <span style="font-family:'Newsreader',serif;font-size:24px;">Ritma</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;border:1px solid #e6e3de;border-radius:999px;padding:3px 9px;">React · TS</span>
+            </div>
+            <button onClick="{{ closeFicha }}" aria-label="Close case file" style="display:flex;align-items:center;justify-content:center;border:1px solid #e0dce8;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;color:#4a4654;flex:none;" style-hover="background:#17141c;color:#fff;border-color:#17141c;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+          </div>
+          <div class="ficha-body">
+            <div class="ficha-h" data-project-section="problem">The problem</div>
+            <p>You read for 18 of the 30 minutes you planned today. If the box next to Reading stays unchecked, how will you see that progress when you look back at your week?</p>
+            <div class="ficha-h" data-project-section="solution">The solution</div>
+            <p>Ritma adds up your sessions and shows you how much you have left. If you change a goal, past days still reflect the target you had at the time.</p>
+            <div class="ficha-h" data-project-section="features">Features</div>
+            <ul>
+              <li><strong>Daily or weekly goals</strong> to track time or count activities, like taking three walks a week.</li>
+              <li><strong>Timer and manual entries</strong> with notes to help you pick up where you left off.</li>
+              <li><strong>Streaks</strong> that stay intact when you pause a habit or take a scheduled day off.</li>
+              <li><strong>Statistics</strong> that include partial progress and compare periods of equal length.</li>
+              <li><strong>iPhone and Mac widgets</strong> showing today’s goals and your progress over the past seven days.</li>
+            </ul>
+            <div class="ficha-h">Stack</div>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>WidgetKit</span></div>
+            <div class="ficha-h" data-project-section="status">Status</div>
+            <p>The web app is live. You can try the demo without signing up and install the optional widgets through Xcode.</p>
+            <div class="ficha-h" data-project-section="try">How to try it</div>
+            <p>Open the demo and tap ▶ next to <strong>Lectura</strong> (Reading). Choose <strong>Manual</strong>, enter 12 minutes and tap <strong>Guardar registro</strong> (Save entry) to reach the 30-minute goal.</p>
+          </div>
+          <div style="padding:14px 24px;border-top:1px solid #eceae5;background:#f6f5f3;flex:none;">
+            <div style="display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;flex-wrap:wrap;">
+              <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;font-weight:500;" style-hover="color:#17141c;">Demo ↗</a>
+              <a href="https://castellanosfelipe.github.io/Ritma/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;" style-hover="color:#17141c;">Tutorials (ES) ↗</a>
+              <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
+            </div>
+          </div>
+        </div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -1056,6 +1113,14 @@
             <a href="https://github.com/castellanosfelipe/Recolecta" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;" style-hover="color:#17141c;">Code ↗</a>
           </div>
                     </div>
+                    <div style="border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff;">
+                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;"><span style="font-weight:600;font-size:14px;">Ritma</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9b95a6;">React · TS</span></div>
+                      <p style="margin:5px 0 0;font-size:12px;line-height:1.5;color:#6c6776;">Ritma helps you track your habits. Add up reading sessions, count weekly walks and see your progress even on days when you fall short of your goal. Try the demo without signing up.</p>
+                      <div style="display:flex;gap:12px;font-size:12.5px;font-weight:500;margin-top:6px;flex-wrap:wrap;">
+                        <a href="https://ritma.felipepena.co/" target="_blank" rel="noopener" style="color:#5b4bd6;text-decoration:none;">Demo ↗</a>
+                        <a href="https://github.com/castellanosfelipe/Ritma" target="_blank" rel="noopener" style="color:#9b95a6;text-decoration:none;">Code ↗</a>
+                      </div>
+                    </div>
                   </div>
                 </sc-if>
 
@@ -1155,7 +1220,7 @@ class Component extends DCLogic {
 
   ANSWERS = {
     me: "Empecé gestionando entregas de software. Hoy me obsesiona algo más difícil de mover: por qué un producto crece.\n\nActualmente soy responsable de la evolución del portafolio de producto IFindIT (Search, Chat, Data Catalog y Dashboards). Mi historia en tres actos:",
-    projects: "Aquí pruebo ideas de punta a punta, del problema al deploy. Doce proyectos, todo el código en GitHub. En la sección de proyectos cada tarjeta tiene su ficha completa con el detalle del README:",
+    projects: "Aquí pruebo ideas de punta a punta, del problema al deploy. Trece proyectos, todo el código en GitHub. En la sección de proyectos cada tarjeta tiene su ficha completa con el detalle del README:",
     skills: "Mi caja de herramientas combina producto, datos y ejecución:",
     fun: "Fuera del embudo: construí Pomodoro Llanero, un temporizador local-first que premia cada descanso con una de 22 especies del Llano 🦜, y Alto Nivel, un sitio conceptual de expediciones a los nevados de la Cordillera Central.\n\nMi filosofía aplica igual fuera del trabajo: pequeños experimentos que se acumulan.",
     metodo: "Trabajo con un ciclo de cuatro pasos, repetido con disciplina:\n\n01 · Escuchar: la fricción real vive en las entrevistas con usuarios, los tickets de soporte y la pre-venta. De ahí sale un mapa de fricciones priorizado.\n\n02 · Medir: instrumentar el embudo y las cohortes antes de opinar. Un baseline claro y el cuello de botella señalado con datos.\n\n03 · Experimentar: hipótesis falsables con criterio de éxito definido antes de escribir código. La salida es una decisión honesta: escalar, iterar o descartar.\n\n04 · Componer: lo que gana se integra al producto y al playbook; lo que pierde deja un aprendizaje documentado.\n\nEl crecimiento no se hackea: se compone.",
@@ -1191,7 +1256,7 @@ class Component extends DCLogic {
   route(q) {
     const t = q.toLowerCase();
     if (/(metodo|método|proceso|como trabajas|cómo trabajas|enfoque|framework|experiment|ciclo)/.test(t)) return "metodo";
-    if (/(proyect|project|portfoli|repo|github|construi|app|drivepulse|forja|recolecta|consultor)/.test(t)) return "projects";
+    if (/(proyect|project|portfoli|repo|github|construi|app|drivepulse|forja|recolecta|ritma|consultor)/.test(t)) return "projects";
     if (/(skill|habilidad|herramient|stack|sabes)/.test(t)) return "skills";
     if (/(contact|correo|email|mail|linkedin|hablemos|escrib)/.test(t)) return "contact";
     if (/(quien|quién|who|eres|sobre ti|trayectoria|historia|cv|resume|experiencia)/.test(t)) return "me";
@@ -1200,6 +1265,12 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    // El montaje reemplaza el HTML inicial y el navegador pierde el ancla de Ritma.
+    if (window.location.hash === "#ritma") {
+      document.fonts.ready.then(() => {
+        document.getElementById("ritma")?.scrollIntoView({ block: "center", behavior: "instant" });
+      });
+    }
     this._esc = (e) => {
       if (e.key !== "Escape") return;
       if (this.state.ficha) this.setState({ ficha: null });
@@ -1300,6 +1371,7 @@ class Component extends DCLogic {
       fichaDrive: this.state.ficha === "drive",
       fichaForja: this.state.ficha === "forja",
       fichaRecolecta: this.state.ficha === "recolecta",
+      fichaRitma: this.state.ficha === "ritma",
       openFichaAgile: () => this.setState({ ficha: "agile" }),
       openFichaFlow: () => this.setState({ ficha: "flow" }),
       openFichaBody: () => this.setState({ ficha: "body" }),
@@ -1312,6 +1384,7 @@ class Component extends DCLogic {
       openFichaDrive: () => this.setState({ ficha: "drive" }),
       openFichaForja: () => this.setState({ ficha: "forja" }),
       openFichaRecolecta: () => this.setState({ ficha: "recolecta" }),
+      openFichaRitma: () => this.setState({ ficha: "ritma" }),
       closeFicha: () => this.setState({ ficha: null }),
       stopProp: (e) => e.stopPropagation(),
       askMe: () => this.ask("me", "¿Quién eres? Cuéntame más sobre ti."),
