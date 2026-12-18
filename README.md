@@ -82,7 +82,7 @@ El sitio está publicado y funcionando en `felipepena.co` (GitHub Pages + domini
 | 📱 **Responsive de 320px a 1440px** | Custom properties con media queries y nav móvil propio (hamburguesa + hoja de anclas): el recruiter que abre el link desde LinkedIn en el teléfono ve el mismo funnel, no una versión rota |
 | 🌐 **Bilingüe ES / EN** | Portada completa en inglés en `/en/` con URLs reales e indexables, toggle que conserva la sección actual y banner discreto según el idioma del navegador (nunca redirección automática) |
 | 💬 **Chat asistente integrado** | Responde trayectoria, proyectos, skills, método y contacto con chips guiados y enrutado de preguntas libres. Convierte curiosidad en información sin backend ni esperas |
-| 🗂️ **[Catálogo interactivo](https://felipepena.co/#proyectos)** | Explora 13 proyectos con una ilustración, tres acciones y un ejemplo por producto. Abre una captura, consulta las tecnologías o comparte un enlace directo a cada proyecto |
+| 🗂️ **[Catálogo interactivo](https://felipepena.co/#proyectos)** | Explora 13 proyectos con una ilustración, un objetivo, tres acciones y un ejemplo por producto. Abre una captura, consulta las tecnologías o comparte un enlace directo a cada proyecto |
 | ✍️ **Ensayos de producto** | Cuatro ensayos sobre experimentación, PMF e IA con páginas propias, fecha y autoría visibles: retención para el lector que quiere profundidad |
 | 🔍 **SEO e indexabilidad para IA** | Metadatos completos (title, description, Open Graph, Twitter cards, canonical, hreflang), JSON-LD (Person, ProfilePage, Article), `robots.txt` con crawlers de IA permitidos, `sitemap.xml` y `llms.txt`: el sitio existe para Google y para los asistentes de IA |
 | ⚡ **Carga de imágenes** | Las miniaturas y las portadas comparten tres archivos AVIF de 366 KB en total. Las capturas WebP se solicitan al pulsar «Ver captura» |
@@ -210,7 +210,7 @@ Checklist SEO del ensayo nuevo (todo está en el `<head>` de cualquier ensayo ex
 
 ### Añadir un proyecto con su ficha
 
-1. Añadir una entrada a `PROJECTS` en `index.html`. El `id` identifica el proyecto en su enlace directo, por ejemplo [#ritma](https://felipepena.co/#ritma). La lista y el chat usan los mismos datos.
+1. Añadir una entrada a `PROJECTS` en `index.html`. El `id` identifica el proyecto en su enlace directo, por ejemplo [#ritma](https://felipepena.co/#ritma). El campo `objective` explica qué resultado busca quien usa el producto. El catálogo y el chat comparten ese texto.
 2. Agregar una ilustración a `projects/covers/` y su regla en `projects/catalog.css`. Guardar la captura en `projects/screens/<id>.webp` e indicar sus dimensiones en `width` y `height`.
 3. Crear el panel en `<!-- FICHAS DE PROYECTO (MODAL) -->` y vincular su condición en `renderVals()` al mismo `id`.
 4. Actualizar la respuesta de proyectos del chat, las traducciones en `scripts/strings_en.json` y regenerar `/en/` con `python3 scripts/build_en.py`.

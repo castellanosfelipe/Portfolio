@@ -338,6 +338,10 @@
                 <div class="overline">{{ p.type }}<i></i>{{ p.platform }}</div>
                 <h3 id="project-title">{{ p.name }}</h3>
                 <p class="intro-copy">{{ p.lead }}</p>
+                <div class="objective">
+                  <h4>Goal</h4>
+                  <p>{{ p.objective }}</p>
+                </div>
                 <div class="tools">
                   <h4>What you can do</h4>
                   <ul>
@@ -995,6 +999,7 @@
                       <div>
                         <button type="button" onClick="{{ item.select }}">{{ item.name }} →</button>
                         <p>{{ item.lead }}</p>
+                        <p class="objective"><strong>Goal</strong>{{ item.objective }}</p>
                         <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.cta }} ↗</a>
                         <sc-if value="{{ item.showCode }}" hint-placeholder-val="{{ false }}">
                           <a href="{{ item.code }}" target="_blank" rel="noopener">Code ↗</a>
@@ -1104,6 +1109,7 @@ const PROJECTS = [
     alt: "A reader sits by a window overlooking a valley at sunset.",
     shot: "Today’s goals and habits",
     lead: "See how much progress you make on each habit, even on days when you only get halfway to your goal.",
+    objective: "Stick with your habits even on days when you only have a few minutes.",
     actions: [
       { verb: "Set a daily or weekly goal", text: "in minutes or repetitions." },
       { verb: "Add up multiple sessions", text: "with the timer or log them by hand." },
@@ -1121,6 +1127,7 @@ const PROJECTS = [
     alt: "A team plans its next sprint around a task board.",
     shot: "Sprint planning",
     lead: "Organize your team’s work from the first task to delivery and spot delays early.",
+    objective: "Agree on how much work your team can take on each sprint without overloading anyone.",
     actions: [
       { verb: "Plan your sprint", text: "by picking the most important tasks and assigning each one to a team member." },
       { verb: "Move tasks across the Kanban board", text: "so everyone can see what’s next, what’s in progress and what’s done." },
@@ -1138,6 +1145,7 @@ const PROJECTS = [
     alt: "An analyst reviews the team’s timeline and workload.",
     shot: "Cycle times and dependencies",
     lead: "Find out what’s slowing down your sprint using the data your team already logs in Jira.",
+    objective: "Decide which blocker to tackle first to keep other tasks on schedule.",
     actions: [
       { verb: "Compare estimated hours", text: "with the time your team logged for each task." },
       { verb: "Find bottlenecks", text: "by tracing dependencies between tasks." },
@@ -1155,6 +1163,7 @@ const PROJECTS = [
     alt: "Fruit, a measuring tape and a phone showing a macronutrient breakdown at breakfast.",
     shot: "BodyCalc calculators",
     lead: "Estimate your body composition and convert your calorie target into grams of protein, carbs and fat.",
+    objective: "Get a starting point for planning meals around your activity level and weight goal.",
     actions: [
       { verb: "Enter your measurements once", text: "to see your body mass index and estimated body fat percentage." },
       { verb: "Estimate how many calories you burn each day", text: "based on your activity level." },
@@ -1172,6 +1181,7 @@ const PROJECTS = [
     alt: "A scarlet ibis stands next to a tomato-shaped timer in a wetland in the Colombian Llanos.",
     shot: "Work session timer",
     lead: "Set aside time for one task and discover the wildlife of Colombia’s Llanos one break at a time.",
+    objective: "Stay focused throughout the day without skipping breaks.",
     actions: [
       { verb: "Choose a task", text: "and set the length of your focus sessions and breaks." },
       { verb: "Start the timer", text: "to get a reminder when it’s time to rest or get back to work." },
@@ -1189,6 +1199,7 @@ const PROJECTS = [
     alt: "Files from a folder become rows in a spreadsheet.",
     shot: "Sample Excel inventory",
     lead: "Turn folders with hundreds of documents into an Excel inventory that helps you find each file.",
+    objective: "Save time and reduce errors when cataloging scanned documents.",
     actions: [
       { verb: "Rename PDFs in batches", text: "using the resolution number in each document." },
       { verb: "Build an inventory", text: "of file names and paths for an entire folder." },
@@ -1206,6 +1217,7 @@ const PROJECTS = [
     alt: "Two climbers cross an Andean ridge among frailejones and snowcapped peaks.",
     shot: "Routes, difficulty and prices",
     lead: "Find a high-altitude expedition in Colombia that fits your experience, schedule and budget.",
+    objective: "Decide whether you’re ready for a particular route or should start with an easier one.",
     actions: [
       { verb: "Compare routes", text: "by difficulty, elevation and duration." },
       { verb: "Check prices", text: "to choose a trip within your budget." },
@@ -1223,6 +1235,7 @@ const PROJECTS = [
     alt: "An uptime dashboard shows a server outage and recovery.",
     shot: "Service status dashboard",
     lead: "Get notified when a server or database stops responding and see how long each outage lasts.",
+    objective: "Respond to outages sooner and explain how each customer’s service was affected.",
     actions: [
       { verb: "Set up connection checks", text: "for your file servers and databases." },
       { verb: "Get alerts", text: "and review when an incident started, what failed and when service resumed." },
@@ -1240,6 +1253,7 @@ const PROJECTS = [
     alt: "A writer drafts an essay beside a laptop with Bogotá in the background.",
     shot: "Felipe Peña’s homepage",
     lead: "Get to know how I build products through hands-on demos, essays and examples of real decisions.",
+    objective: "Decide whether my experience and approach fit your team’s needs.",
     actions: [
       { verb: "Explore each project", text: "and find its demo, downloads or source code in the project details." },
       { verb: "Read my essays", text: "on product strategy, experimentation and artificial intelligence." },
@@ -1257,6 +1271,7 @@ const PROJECTS = [
     alt: "An operations manager and a consultant review the workflow at a manufacturing plant.",
     shot: "Business services",
     lead: "See whether your business could benefit from automating a repetitive task, connecting systems or building an internal tool.",
+    objective: "Decide which process to automate first to save time and reduce errors.",
     actions: [
       { verb: "Identify a process", text: "that relies on emails, spreadsheets or copying data by hand." },
       { verb: "Review the assessment", text: "to understand the steps, the cost and what you’ll receive." },
@@ -1274,6 +1289,7 @@ const PROJECTS = [
     alt: "A laptop showing a shared folder connects by cable to a network storage device.",
     shot: "DrivePulse setup wizard",
     lead: "Keep shared folders available on Windows after a restart or network outage.",
+    objective: "Get back to work on shared files without waiting for IT support.",
     actions: [
       { verb: "Assign a drive letter", text: "to each shared folder your users or services need." },
       { verb: "Restore connections automatically", text: "when the network comes back online." },
@@ -1291,6 +1307,7 @@ const PROJECTS = [
     alt: "A woman trains with a dumbbell at a gym at sunrise.",
     shot: "Exercise guide and set log",
     lead: "Build a strength routine with the equipment you have and track your progress from one workout to the next.",
+    objective: "Build strength gradually with a plan you can stick to week after week.",
     actions: [
       { verb: "Plan two to six training days", text: "per week based on your goals and experience." },
       { verb: "Check the exercise guide", text: "and log the weight and reps for each set." },
@@ -1308,6 +1325,7 @@ const PROJECTS = [
     alt: "Documents from several servers arrive in a single inbox.",
     shot: "Incoming files dashboard",
     lead: "Collect files from multiple servers in one place and check which downloads are complete.",
+    objective: "Start the day with files ready to process and a clear view of which deliveries need attention.",
     actions: [
       { verb: "Schedule each source", text: "with its own download time and time zone." },
       { verb: "Simulate a transfer", text: "to validate paths and preview which files would download." },

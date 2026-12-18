@@ -73,7 +73,9 @@
 #proyectos .info .overline{flex-wrap:wrap;letter-spacing:.105em;font-size:11px;color:var(--violet)}
 #proyectos h3{font:400 clamp(39px,4.95cqw,52px)/1.03 var(--serif);letter-spacing:-.04em;margin:10px 0 8px}
 #proyectos .intro-copy{font:400 clamp(17px,1.96cqw,20px)/1.39 var(--text);letter-spacing:-.02em;color:var(--body);text-wrap:pretty}
-#proyectos .tools{border-top:1px solid var(--hair);margin-top:22px;padding-top:20px}
+#proyectos .objective{border-top:1px solid var(--hair);margin-top:20px;padding-top:18px}
+#proyectos .objective p{margin-top:7px;color:var(--body);font-size:clamp(14.5px,1.58cqw,16px);line-height:1.43;text-wrap:pretty}
+#proyectos .tools{margin-top:18px}
 #proyectos h4{font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.125em;color:var(--violet)}
 #proyectos .tools ul{display:grid;gap:14px;margin-top:15px;list-style:none}
 #proyectos .tools li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;color:var(--body);font:400 clamp(14px,1.58cqw,16px)/1.43 var(--text);text-wrap:pretty}
@@ -144,7 +146,8 @@
   #proyectos .info .overline{font-size:10px;letter-spacing:.08em}
   #proyectos h3{font-size:34px;margin:8px 0}
   #proyectos .intro-copy{font-size:17px}
-  #proyectos .tools{padding-top:16px;margin-top:16px}
+  #proyectos .objective{padding-top:16px;margin-top:16px}
+  #proyectos .tools{margin-top:16px}
   #proyectos .tools ul{gap:11px;margin-top:12px}
   #proyectos .tools li{font-size:14.5px;gap:8px}
   #proyectos .usage{margin-top:17px;font-size:13.5px}
@@ -172,5 +175,6 @@
 .chat-projects>div{border:1px solid #e6e3de;border-radius:12px;padding:13px 15px;background:#fff}
 .chat-projects button{padding:0;border:0;cursor:pointer;background:none;color:#17141c;font:600 14px 'Hanken Grotesk',sans-serif}
 .chat-projects p{margin:5px 0;font-size:13px;line-height:1.5;color:#4a4654}
+.chat-projects .objective strong{display:block;color:#17141c;font-weight:600}
 .chat-projects a{display:inline-block;margin:4px 12px 0 0;color:#5645cd;text-decoration:none;font-size:12.5px}
 .chat-projects :is(a,button):hover{text-decoration:underline}

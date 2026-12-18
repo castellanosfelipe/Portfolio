@@ -338,6 +338,10 @@
                 <div class="overline">{{ p.type }}<i></i>{{ p.platform }}</div>
                 <h3 id="project-title">{{ p.name }}</h3>
                 <p class="intro-copy">{{ p.lead }}</p>
+                <div class="objective">
+                  <h4>Objetivo</h4>
+                  <p>{{ p.objective }}</p>
+                </div>
                 <div class="tools">
                   <h4>Qué puedes hacer</h4>
                   <ul>
@@ -995,6 +999,7 @@
                       <div>
                         <button type="button" onClick="{{ item.select }}">{{ item.name }} →</button>
                         <p>{{ item.lead }}</p>
+                        <p class="objective"><strong>Objetivo</strong>{{ item.objective }}</p>
                         <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.cta }} ↗</a>
                         <sc-if value="{{ item.showCode }}" hint-placeholder-val="{{ false }}">
                           <a href="{{ item.code }}" target="_blank" rel="noopener">Código ↗</a>
@@ -1114,6 +1119,7 @@ const PROJECTS = [
     alt: "Una persona lee junto a una ventana frente al valle al atardecer.",
     shot: "Metas y hábitos de hoy",
     lead: "Descubre cuánto avanzas en cada hábito, incluso los días en que te quedas a mitad de camino.",
+    objective: "Mantener la constancia con tus hábitos aunque algunos días solo tengas unos minutos.",
     actions: [
       { verb: "Fija una meta", text: "en minutos o repeticiones y elige si quieres cumplirla cada día o cada semana." },
       { verb: "Suma varias sesiones", text: "con el cronómetro o registra lo que hiciste a mano." },
@@ -1131,6 +1137,7 @@ const PROJECTS = [
     alt: "Un equipo planifica su siguiente sprint con un tablero de tareas.",
     shot: "Planificación de un sprint",
     lead: "Organiza el trabajo del equipo desde la primera tarea hasta la entrega y detecta a tiempo qué puede retrasarla.",
+    objective: "Acordar cuánto trabajo puede asumir tu equipo en cada sprint sin sobrecargar a nadie.",
     actions: [
       { verb: "Prepara el sprint", text: "con las tareas más importantes y asigna un responsable a cada una." },
       { verb: "Mueve las tareas", text: "por el tablero Kanban para que todos sepan qué falta, qué está en curso y qué terminó." },
@@ -1148,6 +1155,7 @@ const PROJECTS = [
     alt: "Un analista revisa el cronograma y la carga de trabajo de su equipo.",
     shot: "Tiempos de ciclo y dependencias",
     lead: "Descubre qué frena tu sprint a partir de los datos que tu equipo ya registra en Jira.",
+    objective: "Decidir qué bloqueo resolver primero para evitar que se retrasen otras tareas.",
     actions: [
       { verb: "Compara las horas", text: "estimadas con las que el equipo registró en cada tarea." },
       { verb: "Localiza los bloqueos", text: "siguiendo las tareas que dependen unas de otras." },
@@ -1165,6 +1173,7 @@ const PROJECTS = [
     alt: "Un desayuno con fruta, una cinta métrica y un teléfono con la distribución de macronutrientes.",
     shot: "Calculadoras de BodyCalc",
     lead: "Calcula tu composición corporal y traduce tu meta de calorías en gramos de proteínas, carbohidratos y grasas.",
+    objective: "Tener una referencia para planificar tus comidas según tu actividad y tu objetivo de peso.",
     actions: [
       { verb: "Ingresa tus medidas una vez", text: "para consultar tu índice de masa corporal y estimar tu porcentaje de grasa." },
       { verb: "Estima tu gasto diario de energía", text: "según tu nivel de actividad." },
@@ -1182,6 +1191,7 @@ const PROJECTS = [
     alt: "Una corocora roja junto a un temporizador con forma de tomate en un estero del Llano.",
     shot: "Temporizador de una sesión de trabajo",
     lead: "Reserva tiempo para una sola tarea y descubre una especie del Llano colombiano en cada descanso.",
+    objective: "Mantener la concentración durante la jornada sin saltarte los descansos.",
     actions: [
       { verb: "Elige la tarea", text: "y ajusta la duración del trabajo y de las pausas." },
       { verb: "Inicia el temporizador", text: "y deja que te avise cuándo descansar y cuándo volver a concentrarte." },
@@ -1199,6 +1209,7 @@ const PROJECTS = [
     alt: "Los archivos de una carpeta se convierten en filas de una hoja de cálculo.",
     shot: "Ejemplo de inventario en Excel",
     lead: "Convierte carpetas con cientos de documentos en un inventario de Excel que te permita localizar cada archivo.",
+    objective: "Ahorrar tiempo y reducir errores al catalogar documentos digitalizados.",
     actions: [
       { verb: "Renombra los PDF en lote", text: "a partir del número de resolución de cada documento." },
       { verb: "Genera un inventario", text: "con los nombres y las rutas de los archivos de una carpeta." },
@@ -1216,6 +1227,7 @@ const PROJECTS = [
     alt: "Dos montañistas recorren una cresta entre frailejones y nevados de los Andes.",
     shot: "Rutas, dificultad y precios",
     lead: "Encuentra una expedición de alta montaña en Colombia que se ajuste a tu experiencia, tu tiempo y tu presupuesto.",
+    objective: "Evaluar si estás listo para la ruta que te interesa o si conviene empezar por una más sencilla.",
     actions: [
       { verb: "Compara las rutas", text: "por dificultad, altitud y duración." },
       { verb: "Consulta los precios", text: "para elegir una salida dentro de tu presupuesto." },
@@ -1233,6 +1245,7 @@ const PROJECTS = [
     alt: "Un panel de disponibilidad registra una caída y la recuperación de un servidor.",
     shot: "Estado de los servicios supervisados",
     lead: "Entérate cuando un servidor o una base de datos deje de responder y mide cuánto dura cada interrupción.",
+    objective: "Responder antes a las fallas y explicar a cada cliente cómo afectaron su servicio.",
     actions: [
       { verb: "Configura comprobaciones", text: "de conexión para tus servidores de archivos y bases de datos." },
       { verb: "Recibe alertas", text: "y revisa cuándo empezó el incidente, qué falló y cuándo volvió el servicio." },
@@ -1250,6 +1263,7 @@ const PROJECTS = [
     alt: "Un autor prepara un ensayo junto a su portátil con Bogotá al fondo.",
     shot: "Portada del sitio de Felipe Peña",
     lead: "Conoce cómo trabajo en producto a través de proyectos que puedes probar, ensayos y ejemplos de decisiones reales.",
+    objective: "Decidir si mi experiencia y mi forma de trabajar encajan con los retos de tu equipo.",
     actions: [
       { verb: "Explora cada proyecto", text: "y encuentra la demo, las descargas o el código en su ficha." },
       { verb: "Lee los ensayos", text: "sobre estrategia de producto, experimentación e inteligencia artificial." },
@@ -1267,6 +1281,7 @@ const PROJECTS = [
     alt: "Una responsable de operaciones y un consultor revisan el flujo de una planta de producción.",
     shot: "Servicios para empresas",
     lead: "Evalúa si tu empresa necesita automatizar una tarea repetitiva, conectar sistemas o crear una herramienta interna.",
+    objective: "Decidir qué proceso conviene automatizar primero para ahorrar tiempo y reducir errores.",
     actions: [
       { verb: "Identifica un proceso", text: "que hoy depende de correos, hojas de cálculo o datos copiados a mano." },
       { verb: "Revisa las etapas", text: "del diagnóstico, su precio y los entregables que puedes esperar." },
@@ -1284,6 +1299,7 @@ const PROJECTS = [
     alt: "Un cable conecta un portátil con una carpeta compartida a un dispositivo de almacenamiento en red.",
     shot: "Asistente de instalación de DrivePulse",
     lead: "Mantén disponibles las carpetas compartidas en Windows después de un reinicio o un corte de red.",
+    objective: "Retomar el trabajo con archivos compartidos sin esperar a que intervenga el equipo de soporte.",
     actions: [
       { verb: "Asigna una letra", text: "a cada carpeta compartida que necesitan tus usuarios o servicios." },
       { verb: "Recupera las conexiones", text: "de forma automática cuando la red vuelva a estar disponible." },
@@ -1301,6 +1317,7 @@ const PROJECTS = [
     alt: "Una mujer entrena con una mancuerna en un gimnasio al amanecer.",
     shot: "Guía de ejercicios y registro de series",
     lead: "Crea una rutina de fuerza con el equipo que tienes y sigue tu progreso de una sesión a la siguiente.",
+    objective: "Ganar fuerza de forma gradual con un plan que puedas mantener semana a semana.",
     actions: [
       { verb: "Planifica de dos a seis días", text: "de entrenamiento por semana según tu objetivo y experiencia." },
       { verb: "Consulta la guía de cada ejercicio", text: "y registra el peso y las repeticiones de cada serie." },
@@ -1318,6 +1335,7 @@ const PROJECTS = [
     alt: "Los documentos de varios servidores llegan a una misma bandeja de entrada.",
     shot: "Panel de recepción de archivos",
     lead: "Recibe archivos de varios servidores en un solo lugar y comprueba cuáles llegaron completos.",
+    objective: "Empezar la jornada con los archivos listos para procesar y saber qué entregas requieren atención.",
     actions: [
       { verb: "Programa cada origen", text: "con su propia hora de descarga y zona horaria." },
       { verb: "Simula una transferencia", text: "para validar las rutas y revisar qué archivos se descargarían." },
